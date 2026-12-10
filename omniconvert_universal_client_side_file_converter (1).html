@@ -1,0 +1,2865 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OmniConvert — Universal All-in-One Online File Converter (Image, PDF, Data, Audio/Video, Archive, Dev Tools)</title>
+    
+    <!-- SEO & AEO Meta Tags -->
+    <meta name="description" content="OmniConvert is a free, privacy-first, 100% browser-based universal file converter. Convert Images (HEIC, AVIF, WEBP, SVG, PNG, JPG), PDFs (Merge, Split, OCR, Images to PDF), Data (XLSX, CSV, JSON, YAML, XML), Audio/Video, ZIP Archives, and Developer Encodings instantly without uploading files.">
+    <meta name="keywords" content="file converter, online converter, image converter, heic to jpg, avif converter, pdf merge, pdf split, ocr online, xlsx to csv, json to yaml, mp4 to mp3, zip extractor, base64 encoder, qr code generator, client-side converter">
+    <meta name="author" content="OmniConvert">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://omniconvert.example.com/">
+
+    <!-- Open Graph / Social Media -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="OmniConvert — Free Universal Client-Side File Converter">
+    <meta property="og:description" content="Convert 50+ file formats directly in your browser. Zero server uploads, 100% private, instant processing for Images, PDFs, Spreadsheets, Media, Archives, and Code.">
+    <meta property="og:site_name" content="OmniConvert">
+
+    <!-- Answer Engine Optimization (AEO) - JSON-LD Structured Data -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebApplication",
+          "name": "OmniConvert",
+          "url": "https://omniconvert.example.com/",
+          "applicationCategory": "UtilitiesApplication",
+          "operatingSystem": "All (Windows, macOS, Linux, iOS, Android)",
+          "browserRequirements": "Requires HTML5 and JavaScript",
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+          },
+          "description": "A comprehensive client-side file conversion suite supporting Image conversions, PDF manipulation & OCR, Spreadsheet & Data transformations, Audio/Video extraction & conversion, ZIP archive management, and Developer encoding utilities.",
+          "featureList": [
+            "Image Conversion: JPG, PNG, WEBP, BMP, ICO, HEIC/HEIF, AVIF, SVG to Raster, Compression & Resize",
+            "PDF & Document Operations: Images to PDF, PDF to Images, Markdown/HTML to PDF, Merge, Split, Rotate, Watermark, OCR",
+            "Data & Spreadsheet Conversions: XLSX, XLS, CSV, TSV, JSON, XML, YAML, HTML Tables",
+            "Audio & Video Conversions: Video to Audio, MP4/WEBM/MOV/AVI, Animated GIF, WAV/MP3/OGG/FLAC/M4A, Trim & Compress",
+            "Archive & Compression: Create ZIP, Extract ZIP/TAR/GZ, Convert Archives",
+            "Text, Code & Encoding: Base64, Markdown to HTML, URL Encode/Decode, JWT Decoder, JSON Formatter, QR Code Generator"
+          ]
+        },
+        {
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "Is OmniConvert safe and private for sensitive documents?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. OmniConvert processes all files 100% locally inside your web browser using WebAssembly and HTML5 APIs. Your files are never uploaded to any external server."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "What file formats can I convert with OmniConvert?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "You can convert over 50 formats across 6 categories: Images (JPG, PNG, WEBP, HEIC, AVIF, SVG, ICO), PDFs (Merge, Split, OCR, PDF to JPG), Spreadsheets & Data (XLSX, CSV, JSON, XML, YAML), Audio & Video (MP4, WEBM, MP3, WAV, GIF), Archives (ZIP), and Developer Tools (Base64, JWT, QR Codes, Markdown)."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Can I convert iPhone HEIC photos to JPG or PNG?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. Select Image Conversions -> Modern & Apple Formats (HEIC/HEIF) to convert iPhone photos directly into standard JPG, PNG, or WEBP formats."
+              }
+            }
+          ]
+        }
+      ]
+    }
+    </script>
+
+    <!-- Fonts: Inter & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS with Dark Mode Class Configuration -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#eef2ff',
+                            100: '#e0e7ff',
+                            200: '#c7d2fe',
+                            300: '#a5b4fc',
+                            400: '#818cf8',
+                            500: '#6366f1',
+                            600: '#4f46e5',
+                            700: '#4338ca',
+                            800: '#3730a3',
+                            900: '#312e81',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Client-Side Conversion Libraries (CDN) -->
+    <!-- 1. Image & HEIC -->
+    <script src="https://cdn.jsdelivr.net/npm/heic2any@0.0.4/dist/heic2any.min.js"></script>
+    <!-- 2. PDF & OCR -->
+    <script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+    <!-- 3. Data & Spreadsheets -->
+    <script src="https://cdn.sheetjs.com/xlsx-0.20.1/package/dist/xlsx.full.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/js-yaml/4.1.0/js-yaml.min.js"></script>
+    <!-- 4. Audio / GIF -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/lamejs/1.2.1/lame.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gif.js/0.2.0/gif.js"></script>
+    <!-- 5. Archives -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+    <!-- 6. Text, Markdown, QR -->
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+    <style>
+        /* Custom Scrollbar & Smooth Dropdown Transitions */
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: rgba(156, 163, 175, 0.4); border-radius: 9999px; }
+        ::-webkit-scrollbar-thumb:hover { background: rgba(156, 163, 175, 0.7); }
+
+        /* Desktop Hover Dropdown Animation */
+        .nav-item .dropdown-menu {
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(8px);
+            transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s;
+        }
+        .nav-item:hover .dropdown-menu,
+        .nav-item:focus-within .dropdown-menu {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        /* Drag & Drop Active State */
+        .drop-zone-active {
+            border-color: #6366f1 !important;
+            background-color: rgba(99, 102, 241, 0.08) !important;
+            transform: scale(1.01);
+        }
+    </style>
+
+    <!-- Immediate Theme Initialization (System Preference + LocalStorage) -->
+    <script>
+        (function() {
+            const savedTheme = localStorage.getItem('omniconvert-theme');
+            const systemPrefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+            if (savedTheme === 'dark' || (!savedTheme && systemPrefersDark)) {
+                document.documentElement.classList.add('dark');
+            } else {
+                document.documentElement.classList.remove('dark');
+            }
+        })();
+    </script>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased min-h-screen flex flex-col transition-colors duration-200 selection:bg-brand-500 selection:text-white">
+
+    <!-- ==================== HEADER & NAVIGATION ==================== -->
+    <header class="sticky top-0 z-40 w-full bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                
+                <!-- Left: Text-Based Logo -->
+                <div class="flex-shrink-0">
+                    <a href="#top" onclick="resetToHome()" class="flex items-center gap-1.5 group focus:outline-none" aria-label="OmniConvert Home">
+                        <span class="text-2xl font-extrabold tracking-tight bg-gradient-to-r from-brand-600 via-indigo-500 to-purple-600 dark:from-brand-400 dark:via-indigo-400 dark:to-purple-400 bg-clip-text text-transparent">
+                            OmniConvert
+                        </span>
+                        <span class="text-[10px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded-md bg-brand-100 text-brand-700 dark:bg-brand-900/50 dark:text-brand-300">
+                            Pro
+                        </span>
+                    </a>
+                </div>
+
+                <!-- Center: 6 Main Categories with Hover Dropdown Lists (Desktop) -->
+                <nav class="hidden lg:flex items-center space-x-1" aria-label="Main Conversion Categories">
+                    
+                    <!-- 1. Image Conversions -->
+                    <div class="nav-item relative py-4">
+                        <button type="button" class="flex items-center gap-1.5 px-3 py-2 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-brand-600 dark:hover:text-brand-400 transition">
+                            <i data-lucide="image" class="w-4 h-4 text-brand-500"></i>
+                            <span>Images</span>
+                            <i data-lucide="chevron-down" class="w-3.5 h-3.5 opacity-60"></i>
+                        </button>
+                        <div class="dropdown-menu absolute left-0 mt-1 w-72 rounded-2xl bg-white dark:bg-slate-900 shadow-xl border border-slate-200 dark:border-slate-800 p-2 z-50">
+                            <div class="px-3 py-1.5 text-xs font-semibold uppercase tracking-wider text-slate-400">Image Conversions</div>
+                            <button onclick="selectTool('img-standard')" class="w-full text-left flex items-start gap-2.5 p-2.5 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+                                <i data-lucide="refresh-cw" class="w-4 h-4 mt-0.5 text-brand-500 shrink-0"></i>
+                                <div>
+                                    <div class="text-sm font-semibold">Standard Formats</div>
+                                    <div class="text-xs text-slate-500 dark:text-slate-400">JPG ↔ PNG ↔ WEBP ↔ BMP ↔ ICO</div>
+                                </div>
+                            </button>
+                            <button onclick="selectTool('img-heic')" class="w-full text-left flex items-start gap-2.5 p-2.5 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+                                <i data-lucide="smartphone" class="w-4 h-4 mt-0.5 text-brand-500 shrink-0"></i>
+                                <div>
+                                    <div class="text-sm font-semibold">Modern & Apple (HEIC)</div>
+                                    <div class="text-xs text-slate-500 dark:text-slate-400">HEIC / HEIF → JPG / PNG / WEBP</div>
+                                </div>
+                            </button>
+                            <button onclick="selectTool('img-avif')" class="w-full text-left flex items-start gap-2.5 p-2.5 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+                                <i data-lucide="sparkles" class="w-4 h-4 mt-0.5 text-brand-500 shrink-0"></i>
+                                <div>
+                                    <div class="text-sm font-semibold">Next-Gen Formats (AVIF)</div>
+                                    <div class="text-xs text-slate-500 dark:text-slate-400">AVIF ↔ JPG / PNG / WEBP</div>
+                                </div>
+                            </button>
+                            <button onclick="selectTool('img-svg')" class="w-full text-left flex items-start gap-2.5 p-2.5 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+                                <i data-lucide="pen-tool" class="w-4 h-4 mt-0.5 text-brand-500 shrink-0"></i>
+                                <div>
+                                    <div class="text-sm font-semibold">Vector to Raster</div>
+                                    <div class="text-xs text-slate-500 dark:text-slate-400">SVG → PNG / JPG / WEBP (Custom Size)</div>
+                                </div>
+                            </button>
+                            <button onclick="selectTool('img-optimize')" class="w-full text-left flex items-start gap-2.5 p-2.5 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+                                <i data-lucide="sliders" class="w-4 h-4 mt-0.5 text-brand-500 shrink-0"></i>
+                                <div>
+                                    <div class="text-sm font-semibold">Image Optimization</div>
+                                    <div class="text-xs text-slate-500 dark:text-slate-400">Compress Quality, Resize & Crop</div>
+                                </div>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- 2. PDF & Document Operations -->
+                    <div class="nav-item relative py-4">
+                        <button type="button" class="flex items-center gap-1.5 px-3 py-2 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-rose-600 dark:hover:text-rose-400 transition">
+                            <i data-lucide="file-text" class="w-4 h-4 text-rose-500"></i>
+                            <span>PDF & Docs</span>
+                            <i data-lucide="chevron-down" class="w-3.5 h-3.5 opacity-60"></i>
+                        </button>
+                        <div class="dropdown-menu absolute left-0 mt-1 w-72 rounded-2xl bg-white dark:bg-slate-900 shadow-xl border border-slate-200 dark:border-slate-800 p-2 z-50">
+                            <div class="px-3 py-1.5 text-xs font-semibold uppercase tracking-wider text-slate-400">PDF & Documents</div>
+                            <button onclick="selectTool('pdf-from-img')" class="w-full text-left flex items-start gap-2.5 p-2.5 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+                                <i data-lucide="images" class="w-4 h-4 mt-0.5 text-rose-500 shrink-0"></i>
+                                <div>
+                                    <div class="text-sm font-semibold">Images to PDF</div>
+                                    <div class="text-xs text-slate-500 dark:text-slate-400">JPG / PNG / WEBP → Multi-page PDF</div>
+                                </div>
+                            </button>
+                            <button onclick="selectTool('pdf-to-img')" class="w-full text-left flex items-start gap-2.5 p-2.5 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+                                <i data-lucide="file-image" class="w-4 h-4 mt-0.5 text-rose-500 shrink-0"></i>
+                                <div>
+                                    <div class="text-sm font-semibold">PDF to Images</div>
+                                    <div class="text-xs text-slate-500 dark:text-slate-400">PDF Pages → Individual JPG / PNG</div>
+                                </div>
+                            </button>
+                            <button onclick="selectTool('pdf-from-text')" class="w-full text-left flex items-start gap-2.5 p-2.5 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+                                <i data-lucide="file-code" class="w-4 h-4 mt-0.5 text-rose-500 shrink-0"></i>
+                                <div>
+                                    <div class="text-sm font-semibold">Text / Web to PDF</div>
+                                    <div class="text-xs text-slate-500 dark:text-slate-400">Markdown / HTML / Plain Text → PDF</div>
+                                </div>
+                            </button>
+                            <button onclick="selectTool('pdf-manipulate')" class="w-full text-left flex items-start gap-2.5 p-2.5 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+                                <i data-lucide="layers" class="w-4 h-4 mt-0.5 text-rose-500 shrink-0"></i>
+                                <div>
+                                    <div class="text-sm font-semibold">PDF Manipulation</div>
+                                    <div class="text-xs text-slate-500 dark:text-slate-400">Merge, Split, Rotate, Watermark & Numbers</div>
+                                </div>
+                            </button>
+                            <button onclick="selectTool('pdf-ocr')" class="w-full text-left flex items-start gap-2.5 p-2.5 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+                                <i data-lucide="scan-text" class="w-4 h-4 mt-0.5 text-rose-500 shrink-0"></i>
+                                <div>
+                                    <div class="text-sm font-semibold">OCR (Image/PDF to Text)</div>
+                                    <div class="text-xs text-slate-500 dark:text-slate-400">Scanned PDF / Image → Editable TXT</div>
+                                </div>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- 3. Data & Spreadsheets -->
+                    <div class="nav-item relative py-4">
+                        <button type="button" class="flex items-center gap-1.5 px-3 py-2 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-emerald-600 dark:hover:text-emerald-400 transition">
+                            <i data-lucide="table" class="w-4 h-4 text-emerald-500"></i>
+                            <span>Data</span>
+                            <i data-lucide="chevron-down" class="w-3.5 h-3.5 opacity-60"></i>
+                        </button>
+                        <div class="dropdown-menu absolute left-0 mt-1 w-72 rounded-2xl bg-white dark:bg-slate-900 shadow-xl border border-slate-200 dark:border-slate-800 p-2 z-50">
+                            <div class="px-3 py-1.5 text-xs font-semibold uppercase tracking-wider text-slate-400">Data & Spreadsheets</div>
+                            <button onclick="selectTool('data-spreadsheet')" class="w-full text-left flex items-start gap-2.5 p-2.5 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+                                <i data-lucide="sheet" class="w-4 h-4 mt-0.5 text-emerald-500 shrink-0"></i>
+                                <div>
+                                    <div class="text-sm font-semibold">Spreadsheets</div>
+                                    <div class="text-xs text-slate-500 dark:text-slate-400">Excel (XLSX, XLS) ↔ CSV ↔ TSV</div>
+                                </div>
+                            </button>
+                            <button onclick="selectTool('data-dev')" class="w-full text-left flex items-start gap-2.5 p-2.5 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+                                <i data-lucide="braces" class="w-4 h-4 mt-0.5 text-emerald-500 shrink-0"></i>
+                                <div>
+                                    <div class="text-sm font-semibold">Developer Data Formats</div>
+                                    <div class="text-xs text-slate-500 dark:text-slate-400">JSON ↔ CSV / Excel (XLSX)</div>
+                                </div>
+                            </button>
+                            <button onclick="selectTool('data-markup')" class="w-full text-left flex items-start gap-2.5 p-2.5 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+                                <i data-lucide="file-json" class="w-4 h-4 mt-0.5 text-emerald-500 shrink-0"></i>
+                                <div>
+                                    <div class="text-sm font-semibold">Markup & Config Formats</div>
+                                    <div class="text-xs text-slate-500 dark:text-slate-400">JSON ↔ XML ↔ YAML</div>
+                                </div>
+                            </button>
+                            <button onclick="selectTool('data-html-table')" class="w-full text-left flex items-start gap-2.5 p-2.5 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+                                <i data-lucide="code" class="w-4 h-4 mt-0.5 text-emerald-500 shrink-0"></i>
+                                <div>
+                                    <div class="text-sm font-semibold">Web Tables</div>
+                                    <div class="text-xs text-slate-500 dark:text-slate-400">CSV / JSON / Excel → HTML Table</div>
+                                </div>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- 4. Audio & Video -->
+                    <div class="nav-item relative py-4">
+                        <button type="button" class="flex items-center gap-1.5 px-3 py-2 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-amber-600 dark:hover:text-amber-400 transition">
+                            <i data-lucide="film" class="w-4 h-4 text-amber-500"></i>
+                            <span>Audio & Video</span>
+                            <i data-lucide="chevron-down" class="w-3.5 h-3.5 opacity-60"></i>
+                        </button>
+                        <div class="dropdown-menu absolute left-0 mt-1 w-72 rounded-2xl bg-white dark:bg-slate-900 shadow-xl border border-slate-200 dark:border-slate-800 p-2 z-50">
+                            <div class="px-3 py-1.5 text-xs font-semibold uppercase tracking-wider text-slate-400">Audio & Video</div>
+                            <button onclick="selectTool('media-extract')" class="w-full text-left flex items-start gap-2.5 p-2.5 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+                                <i data-lucide="music" class="w-4 h-4 mt-0.5 text-amber-500 shrink-0"></i>
+                                <div>
+                                    <div class="text-sm font-semibold">Video to Audio (Extract)</div>
+                                    <div class="text-xs text-slate-500 dark:text-slate-400">MP4 / MKV / MOV / AVI → MP3 / WAV / OGG</div>
+                                </div>
+                            </button>
+                            <button onclick="selectTool('media-video')" class="w-full text-left flex items-start gap-2.5 p-2.5 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+                                <i data-lucide="video" class="w-4 h-4 mt-0.5 text-amber-500 shrink-0"></i>
+                                <div>
+                                    <div class="text-sm font-semibold">Video Format Conversions</div>
+                                    <div class="text-xs text-slate-500 dark:text-slate-400">MP4 ↔ WEBM ↔ MOV ↔ AVI</div>
+                                </div>
+                            </button>
+                            <button onclick="selectTool('media-gif')" class="w-full text-left flex items-start gap-2.5 p-2.5 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+                                <i data-lucide="clapperboard" class="w-4 h-4 mt-0.5 text-amber-500 shrink-0"></i>
+                                <div>
+                                    <div class="text-sm font-semibold">Video to Animation</div>
+                                    <div class="text-xs text-slate-500 dark:text-slate-400">MP4 / WEBM → Animated GIF</div>
+                                </div>
+                            </button>
+                            <button onclick="selectTool('media-audio')" class="w-full text-left flex items-start gap-2.5 p-2.5 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+                                <i data-lucide="headphones" class="w-4 h-4 mt-0.5 text-amber-500 shrink-0"></i>
+                                <div>
+                                    <div class="text-sm font-semibold">Audio Format Conversions</div>
+                                    <div class="text-xs text-slate-500 dark:text-slate-400">WAV ↔ MP3 ↔ OGG ↔ FLAC ↔ M4A</div>
+                                </div>
+                            </button>
+                            <button onclick="selectTool('media-edit')" class="w-full text-left flex items-start gap-2.5 p-2.5 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+                                <i data-lucide="scissors" class="w-4 h-4 mt-0.5 text-amber-500 shrink-0"></i>
+                                <div>
+                                    <div class="text-sm font-semibold">Media Editing</div>
+                                    <div class="text-xs text-slate-500 dark:text-slate-400">Trim Audio/Video & Compress Bitrate</div>
+                                </div>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- 5. Archive & Compression -->
+                    <div class="nav-item relative py-4">
+                        <button type="button" class="flex items-center gap-1.5 px-3 py-2 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-purple-600 dark:hover:text-purple-400 transition">
+                            <i data-lucide="archive" class="w-4 h-4 text-purple-500"></i>
+                            <span>Archive</span>
+                            <i data-lucide="chevron-down" class="w-3.5 h-3.5 opacity-60"></i>
+                        </button>
+                        <div class="dropdown-menu absolute right-0 mt-1 w-72 rounded-2xl bg-white dark:bg-slate-900 shadow-xl border border-slate-200 dark:border-slate-800 p-2 z-50">
+                            <div class="px-3 py-1.5 text-xs font-semibold uppercase tracking-wider text-slate-400">Archive & Compression</div>
+                            <button onclick="selectTool('arch-create')" class="w-full text-left flex items-start gap-2.5 p-2.5 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+                                <i data-lucide="folder-plus" class="w-4 h-4 mt-0.5 text-purple-500 shrink-0"></i>
+                                <div>
+                                    <div class="text-sm font-semibold">Create Archive</div>
+                                    <div class="text-xs text-slate-500 dark:text-slate-400">Multiple Files / Folders → ZIP</div>
+                                </div>
+                            </button>
+                            <button onclick="selectTool('arch-extract')" class="w-full text-left flex items-start gap-2.5 p-2.5 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+                                <i data-lucide="folder-open" class="w-4 h-4 mt-0.5 text-purple-500 shrink-0"></i>
+                                <div>
+                                    <div class="text-sm font-semibold">Extract Archive</div>
+                                    <div class="text-xs text-slate-500 dark:text-slate-400">ZIP / TAR / GZ → Individual Files</div>
+                                </div>
+                            </button>
+                            <button onclick="selectTool('arch-convert')" class="w-full text-left flex items-start gap-2.5 p-2.5 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+                                <i data-lucide="package-check" class="w-4 h-4 mt-0.5 text-purple-500 shrink-0"></i>
+                                <div>
+                                    <div class="text-sm font-semibold">Format Conversion</div>
+                                    <div class="text-xs text-slate-500 dark:text-slate-400">Repackage Archives → Standard ZIP</div>
+                                </div>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- 6. Text, Code & Encoding -->
+                    <div class="nav-item relative py-4">
+                        <button type="button" class="flex items-center gap-1.5 px-3 py-2 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-cyan-600 dark:hover:text-cyan-400 transition">
+                            <i data-lucide="terminal" class="w-4 h-4 text-cyan-500"></i>
+                            <span>Text & Dev</span>
+                            <i data-lucide="chevron-down" class="w-3.5 h-3.5 opacity-60"></i>
+                        </button>
+                        <div class="dropdown-menu absolute right-0 mt-1 w-72 rounded-2xl bg-white dark:bg-slate-900 shadow-xl border border-slate-200 dark:border-slate-800 p-2 z-50">
+                            <div class="px-3 py-1.5 text-xs font-semibold uppercase tracking-wider text-slate-400">Text, Code & Encoding</div>
+                            <button onclick="selectTool('dev-base64')" class="w-full text-left flex items-start gap-2.5 p-2.5 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+                                <i data-lucide="binary" class="w-4 h-4 mt-0.5 text-cyan-500 shrink-0"></i>
+                                <div>
+                                    <div class="text-sm font-semibold">Base64 Encoding</div>
+                                    <div class="text-xs text-slate-500 dark:text-slate-400">Image / File / Text ↔ Base64 String</div>
+                                </div>
+                            </button>
+                            <button onclick="selectTool('dev-markdown')" class="w-full text-left flex items-start gap-2.5 p-2.5 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+                                <i data-lucide="file-code-2" class="w-4 h-4 mt-0.5 text-cyan-500 shrink-0"></i>
+                                <div>
+                                    <div class="text-sm font-semibold">Web & Markdown</div>
+                                    <div class="text-xs text-slate-500 dark:text-slate-400">Markdown ↔ HTML Converter</div>
+                                </div>
+                            </button>
+                            <button onclick="selectTool('dev-utils')" class="w-full text-left flex items-start gap-2.5 p-2.5 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+                                <i data-lucide="key-round" class="w-4 h-4 mt-0.5 text-cyan-500 shrink-0"></i>
+                                <div>
+                                    <div class="text-sm font-semibold">Developer Utilities</div>
+                                    <div class="text-xs text-slate-500 dark:text-slate-400">URL Encode/Decode, JWT & JSON Format</div>
+                                </div>
+                            </button>
+                            <button onclick="selectTool('dev-qr')" class="w-full text-left flex items-start gap-2.5 p-2.5 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+                                <i data-lucide="qr-code" class="w-4 h-4 mt-0.5 text-cyan-500 shrink-0"></i>
+                                <div>
+                                    <div class="text-sm font-semibold">QR & Barcode Generator</div>
+                                    <div class="text-xs text-slate-500 dark:text-slate-400">Text / URL / Wi-Fi → QR Code (PNG/SVG)</div>
+                                </div>
+                            </button>
+                        </div>
+                    </div>
+
+                </nav>
+
+                <!-- Right: Theme Switcher (Desktop) & Mobile Menu Button -->
+                <div class="flex items-center gap-2">
+                    <!-- Desktop Theme Switcher -->
+                    <button id="desktopThemeToggle" onclick="toggleTheme()" type="button" class="hidden lg:inline-flex items-center justify-center p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 transition focus:outline-none" aria-label="Toggle Dark or Light Theme" title="Toggle Theme">
+                        <i data-lucide="sun" class="w-5 h-5 hidden dark:block text-amber-400"></i>
+                        <i data-lucide="moon" class="w-5 h-5 block dark:hidden text-slate-700"></i>
+                    </button>
+
+                    <!-- Mobile Menu Icon Button (Right side on Mobile) -->
+                    <button id="mobileMenuBtn" onclick="openMobileMenu()" type="button" class="lg:hidden inline-flex items-center justify-center p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 transition focus:outline-none" aria-label="Open Navigation Menu">
+                        <i data-lucide="menu" class="w-6 h-6"></i>
+                    </button>
+                </div>
+
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== MOBILE SIDE DRAWER MENU ==================== -->
+    <div id="mobileDrawerBackdrop" onclick="closeMobileMenu()" class="fixed inset-0 bg-slate-950/60 backdrop-blur-sm z-50 hidden opacity-0 transition-opacity duration-300 lg:hidden"></div>
+    
+    <aside id="mobileDrawer" class="fixed top-0 right-0 bottom-0 w-80 max-w-[85vw] bg-white dark:bg-slate-900 border-l border-slate-200 dark:border-slate-800 z-50 transform translate-x-full transition-transform duration-300 ease-in-out flex flex-col lg:hidden" aria-label="Mobile Navigation Drawer">
+        
+        <!-- Top of Mobile Menu: Theme Switcher & Close Button -->
+        <div class="flex items-center justify-between p-4 border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/50">
+            <button onclick="toggleTheme()" type="button" class="flex items-center gap-2.5 px-3.5 py-2 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 shadow-sm text-sm font-semibold text-slate-700 dark:text-slate-200">
+                <i data-lucide="sun" class="w-4 h-4 hidden dark:block text-amber-400"></i>
+                <i data-lucide="moon" class="w-4 h-4 block dark:hidden text-brand-600"></i>
+                <span class="dark:hidden">Dark Mode</span>
+                <span class="hidden dark:inline">Light Mode</span>
+            </button>
+
+            <button onclick="closeMobileMenu()" type="button" class="p-2 rounded-xl text-slate-500 hover:bg-slate-200 dark:hover:bg-slate-800 transition" aria-label="Close Menu">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+        </div>
+
+        <!-- Scrollable 6 Categories & Sub-items inside Mobile Drawer -->
+        <div class="flex-1 overflow-y-auto p-4 space-y-3" id="mobileAccordionContainer">
+            <!-- Dynamically populated via JS to ensure exact sync with desktop categories -->
+        </div>
+    </aside>
+
+    <!-- ==================== DESKTOP LEFT & RIGHT SKYSCAPER AD SIDEBARS (PC VIEW ONLY: 2xl+) ==================== -->
+    <!-- Left Sticky Sidebar Ad Slot (160x600 Wide Skyscraper - Visible only on wide desktop screens where empty margins exist) -->
+    <aside aria-label="Left Advertisement" class="hidden 2xl:flex fixed left-4 top-24 z-30 flex-col items-center w-[160px] select-none">
+        <div id="ad-slot-left-skyscraper" class="w-[160px] h-[600px] rounded-2xl border border-dashed border-slate-300 dark:border-slate-700 bg-white/70 dark:bg-slate-900/70 backdrop-blur-sm flex flex-col items-center justify-between p-3 text-center shadow-sm">
+            <span class="text-[10px] font-semibold uppercase tracking-widest text-slate-400 dark:text-slate-500">Advertisement</span>
+            <div class="my-auto flex flex-col items-center gap-2">
+                <i data-lucide="megaphone" class="w-6 h-6 text-slate-400 dark:text-slate-500"></i>
+                <p class="text-xs font-bold text-slate-600 dark:text-slate-300">Left Sidebar Ad</p>
+                <p class="text-[11px] text-slate-400 dark:text-slate-500 leading-snug">160 × 600<br>Skyscraper Slot</p>
+            </div>
+            <span class="text-[10px] text-slate-400 dark:text-slate-600">PC View Only</span>
+        </div>
+    </aside>
+
+    <!-- Right Sticky Sidebar Ad Slot (160x600 Wide Skyscraper - Visible only on wide desktop screens where empty margins exist) -->
+    <aside aria-label="Right Advertisement" class="hidden 2xl:flex fixed right-4 top-24 z-30 flex-col items-center w-[160px] select-none">
+        <div id="ad-slot-right-skyscraper" class="w-[160px] h-[600px] rounded-2xl border border-dashed border-slate-300 dark:border-slate-700 bg-white/70 dark:bg-slate-900/70 backdrop-blur-sm flex flex-col items-center justify-between p-3 text-center shadow-sm">
+            <span class="text-[10px] font-semibold uppercase tracking-widest text-slate-400 dark:text-slate-500">Advertisement</span>
+            <div class="my-auto flex flex-col items-center gap-2">
+                <i data-lucide="megaphone" class="w-6 h-6 text-slate-400 dark:text-slate-500"></i>
+                <p class="text-xs font-bold text-slate-600 dark:text-slate-300">Right Sidebar Ad</p>
+                <p class="text-[11px] text-slate-400 dark:text-slate-500 leading-snug">160 × 600<br>Skyscraper Slot</p>
+            </div>
+            <span class="text-[10px] text-slate-400 dark:text-slate-600">PC View Only</span>
+        </div>
+    </aside>
+
+    <!-- ==================== MAIN CONTENT AREA ==================== -->
+    <main id="top" class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+        
+        <!-- Hero & SEO Introduction Section -->
+        <section class="text-center max-w-3xl mx-auto mb-10">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-50 dark:bg-brand-950/60 border border-brand-200 dark:border-brand-800 text-brand-700 dark:text-brand-300 text-xs font-semibold mb-4">
+                <i data-lucide="shield-check" class="w-3.5 h-3.5"></i>
+                <span>100% Private Browser Processing • Zero File Uploads</span>
+            </div>
+            <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-slate-900 dark:text-white mb-4">
+                Universal All-in-One <span class="text-brand-600 dark:text-brand-400">File Converter</span>
+            </h1>
+            <p class="text-base sm:text-lg text-slate-600 dark:text-slate-400 leading-relaxed">
+                Convert Images, PDFs, Spreadsheets, Audio, Video, ZIP Archives, and Developer Code instantly inside your browser. Select a category from the top menu or drop any file below.
+            </p>
+        </section>
+
+        <!-- ==================== ACTIVE CONVERTER WORKSPACE ==================== -->
+        <section id="workspaceSection" class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-xl shadow-slate-200/40 dark:shadow-none overflow-hidden mb-14 transition-all">
+            
+            <!-- Workspace Top Bar -->
+            <div class="bg-slate-50 dark:bg-slate-800/60 border-b border-slate-200 dark:border-slate-800 px-6 py-4 flex flex-wrap items-center justify-between gap-4">
+                <div class="flex items-center gap-3">
+                    <div id="toolIconWrapper" class="w-10 h-10 rounded-xl bg-brand-100 dark:bg-brand-900/50 text-brand-600 dark:text-brand-400 flex items-center justify-center">
+                        <i data-lucide="refresh-cw" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <span id="toolCategoryBadge" class="text-xs font-bold uppercase tracking-wider text-brand-600 dark:text-brand-400">1. Image Conversions</span>
+                        </div>
+                        <h2 id="toolTitle" class="text-lg sm:text-xl font-bold text-slate-900 dark:text-white">Standard Image Formats (JPG ↔ PNG ↔ WEBP ↔ BMP ↔ ICO)</h2>
+                    </div>
+                </div>
+
+                <!-- Quick Tool Switcher Select -->
+                <div class="w-full sm:w-auto">
+                    <label for="quickToolSelect" class="sr-only">Switch Conversion Tool</label>
+                    <select id="quickToolSelect" onchange="selectTool(this.value)" class="w-full sm:w-64 px-3.5 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-sm font-medium text-slate-700 dark:text-slate-200 focus:ring-2 focus:ring-brand-500 focus:outline-none">
+                        <!-- Populated by JS -->
+                    </select>
+                </div>
+            </div>
+
+            <!-- Workspace Body -->
+            <div class="p-6 sm:p-8">
+                
+                <!-- Notification / Message Banner (Replaces alert) -->
+                <div id="statusBanner" class="hidden mb-6 p-4 rounded-2xl border flex items-start gap-3 text-sm">
+                    <i id="statusIcon" data-lucide="info" class="w-5 h-5 shrink-0 mt-0.5"></i>
+                    <div class="flex-1" id="statusText"></div>
+                    <button onclick="hideStatus()" class="opacity-60 hover:opacity-100"><i data-lucide="x" class="w-4 h-4"></i></button>
+                </div>
+
+                <!-- FILE INPUT ZONE (Drag & Drop + File Manager) -->
+                <div id="fileInputContainer">
+                    <div id="dropZone" class="relative border-2 border-dashed border-slate-300 dark:border-slate-700 rounded-2xl p-8 sm:p-12 text-center hover:border-brand-500 dark:hover:border-brand-400 transition-all cursor-pointer bg-slate-50/50 dark:bg-slate-950/40">
+                        <input type="file" id="fileInput" class="hidden" multiple>
+                        <div class="w-16 h-16 mx-auto mb-4 rounded-2xl bg-brand-50 dark:bg-brand-950 text-brand-600 dark:text-brand-400 flex items-center justify-center">
+                            <i data-lucide="upload-cloud" class="w-8 h-8"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-1">
+                            Drag & Drop your files here
+                        </h3>
+                        <p id="dropZoneHint" class="text-sm text-slate-500 dark:text-slate-400 mb-5">
+                            Supports JPG, PNG, WEBP, BMP, ICO, HEIC, AVIF, SVG • Batch processing supported
+                        </p>
+                        <button type="button" onclick="document.getElementById('fileInput').click()" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-semibold text-sm shadow-md shadow-brand-600/20 transition">
+                            <i data-lucide="folder-open" class="w-4 h-4"></i>
+                            <span>Browse File Manager</span>
+                        </button>
+                    </div>
+
+                    <!-- Selected Files Queue -->
+                    <div id="fileListWrapper" class="hidden mt-6">
+                        <div class="flex items-center justify-between mb-3">
+                            <h4 class="text-sm font-bold text-slate-700 dark:text-slate-300">Selected Files (<span id="fileCount">0</span>)</h4>
+                            <button type="button" onclick="clearFiles()" class="text-xs font-semibold text-rose-600 dark:text-rose-400 hover:underline">Clear All</button>
+                        </div>
+                        <ul id="fileList" class="space-y-2 max-h-56 overflow-y-auto pr-1"></ul>
+                    </div>
+                </div>
+
+                <!-- TEXT / CODE INPUT ZONE (For Text-to-PDF, Markdown, Base64, JWT, JSON, QR) -->
+                <div id="textInputContainer" class="hidden mt-4">
+                    <div class="flex items-center justify-between mb-2">
+                        <label id="textInputLabel" for="sourceTextArea" class="text-sm font-bold text-slate-700 dark:text-slate-300">Input Text / Code</label>
+                        <div class="flex gap-2">
+                            <button type="button" onclick="loadSampleText()" class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 transition">Load Sample</button>
+                            <button type="button" onclick="document.getElementById('sourceTextArea').value=''" class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 transition">Clear</button>
+                        </div>
+                    </div>
+                    <textarea id="sourceTextArea" rows="6" class="w-full p-4 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 font-mono text-sm text-slate-900 dark:text-slate-100 focus:ring-2 focus:ring-brand-500 focus:outline-none" placeholder="Paste or type your content here..."></textarea>
+                </div>
+
+                <!-- DYNAMIC TOOL OPTIONS PANEL -->
+                <div id="toolOptionsPanel" class="mt-6 p-5 rounded-2xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800">
+                    <!-- Populated dynamically based on selected tool -->
+                </div>
+
+                <!-- ACTION BUTTON -->
+                <div class="mt-6 flex flex-wrap items-center justify-end gap-3">
+                    <button id="convertBtn" onclick="executeConversion()" type="button" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-2xl bg-gradient-to-r from-brand-600 to-indigo-600 hover:from-brand-700 hover:to-indigo-700 text-white font-bold text-base shadow-lg shadow-brand-600/25 transition transform active:scale-[0.99]">
+                        <i data-lucide="zap" class="w-5 h-5"></i>
+                        <span id="convertBtnText">Convert Now</span>
+                    </button>
+                </div>
+
+                <!-- PROGRESS BAR -->
+                <div id="progressWrapper" class="hidden mt-6">
+                    <div class="flex justify-between text-xs font-semibold mb-1.5">
+                        <span id="progressLabel" class="text-brand-600 dark:text-brand-400">Processing...</span>
+                        <span id="progressPercent">0%</span>
+                    </div>
+                    <div class="w-full h-2.5 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden">
+                        <div id="progressBar" class="h-full bg-brand-600 rounded-full transition-all duration-300" style="width: 0%"></div>
+                    </div>
+                </div>
+
+                <!-- OUTPUT / RESULTS SECTION -->
+                <div id="outputSection" class="hidden mt-8 pt-6 border-t border-slate-200 dark:border-slate-800">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                            <i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-500"></i>
+                            <span>Converted Output</span>
+                        </h3>
+                        <button id="downloadAllZipBtn" onclick="downloadAllResultsAsZip()" class="hidden inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition">
+                            <i data-lucide="archive" class="w-3.5 h-3.5"></i>
+                            <span>Download All as ZIP</span>
+                        </button>
+                    </div>
+
+                    <!-- Downloadable File Cards Grid -->
+                    <div id="outputFilesGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+
+                    <!-- Text / Code / QR Preview Output -->
+                    <div id="outputTextWrapper" class="hidden mt-4">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Result Output</span>
+                            <div class="flex gap-2">
+                                <button onclick="copyOutputText()" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-slate-200 dark:bg-slate-800 hover:bg-slate-300 dark:hover:bg-slate-700 text-xs font-semibold transition">
+                                    <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                                    <span>Copy Result</span>
+                                </button>
+                                <button onclick="downloadTextAsFile()" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-semibold transition">
+                                    <i data-lucide="download" class="w-3.5 h-3.5"></i>
+                                    <span>Save File</span>
+                                </button>
+                            </div>
+                        </div>
+                        <textarea id="outputTextArea" rows="8" readonly class="w-full p-4 rounded-2xl bg-slate-900 text-emerald-400 font-mono text-sm border border-slate-700 focus:outline-none"></textarea>
+                    </div>
+
+                    <!-- QR Code Canvas Output -->
+                    <div id="outputQrWrapper" class="hidden mt-4 flex flex-col items-center justify-center p-6 rounded-2xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700">
+                        <div id="qrCanvasContainer" class="p-4 bg-white rounded-2xl shadow-md mb-4"></div>
+                        <div class="flex gap-3">
+                            <button onclick="downloadQr('png')" class="px-4 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-sm font-semibold transition">Download PNG</button>
+                            <button onclick="downloadQr('svg')" class="px-4 py-2 rounded-xl bg-slate-200 dark:bg-slate-700 hover:bg-slate-300 dark:hover:bg-slate-600 text-sm font-semibold transition">Download SVG</button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ==================== IN-CONTENT LEADERBOARD AD SLOT (RESPONSIVE PC & MOBILE) ==================== -->
+        <aside aria-label="In-Content Advertisement" class="mb-14 flex justify-center">
+            <div id="ad-slot-mid-leaderboard" class="w-full max-w-[728px] min-h-[90px] rounded-2xl border border-dashed border-slate-300 dark:border-slate-700 bg-white/70 dark:bg-slate-900/70 px-4 py-3 flex flex-col sm:flex-row items-center justify-between gap-2 text-center sm:text-left">
+                <div class="flex items-center gap-3">
+                    <span class="px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-slate-200/80 dark:bg-slate-800 text-slate-500 dark:text-slate-400">Ad</span>
+                    <div>
+                        <p class="text-xs font-bold text-slate-700 dark:text-slate-200">Responsive Leaderboard Banner Slot</p>
+                        <p class="text-[11px] text-slate-400 dark:text-slate-500">728 × 90 (Desktop) / 320 × 100 (Mobile) — Paste AdSense / Ad Network script inside <code class="font-mono">#ad-slot-mid-leaderboard</code></p>
+                    </div>
+                </div>
+                <span class="text-[10px] font-semibold uppercase tracking-widest text-slate-400 dark:text-slate-600 shrink-0">Sponsored</span>
+            </div>
+        </aside>
+
+        <!-- ==================== ALL 6 CATEGORIES DIRECTORY (SEO & QUICK ACCESS) ==================== -->
+        <section aria-labelledby="directory-heading" class="mb-16">
+            <div class="text-center mb-10">
+                <h2 id="directory-heading" class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white mb-2">
+                    Explore All 6 Conversion Suites
+                </h2>
+                <p class="text-sm sm:text-base text-slate-600 dark:text-slate-400">
+                    Click any conversion tool below to load it immediately into the workspace.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="categoryCardsGrid">
+                <!-- Populated by JS from the master tool registry -->
+            </div>
+        </section>
+
+        <!-- ==================== PRE-FOOTER BANNER AD SLOT (RESPONSIVE PC & MOBILE) ==================== -->
+        <aside aria-label="Bottom Advertisement" class="mb-14 flex justify-center">
+            <div id="ad-slot-bottom-banner" class="w-full max-w-[970px] min-h-[90px] rounded-2xl border border-dashed border-slate-300 dark:border-slate-700 bg-white/70 dark:bg-slate-900/70 px-4 py-3 flex flex-col sm:flex-row items-center justify-between gap-2 text-center sm:text-left">
+                <div class="flex items-center gap-3">
+                    <span class="px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-slate-200/80 dark:bg-slate-800 text-slate-500 dark:text-slate-400">Ad</span>
+                    <div>
+                        <p class="text-xs font-bold text-slate-700 dark:text-slate-200">Large Leaderboard / Multiplex Ad Slot</p>
+                        <p class="text-[11px] text-slate-400 dark:text-slate-500">970 × 90 or 728 × 90 Responsive Banner — Paste Ad Code inside <code class="font-mono">#ad-slot-bottom-banner</code></p>
+                    </div>
+                </div>
+                <span class="text-[10px] font-semibold uppercase tracking-widest text-slate-400 dark:text-slate-600 shrink-0">Sponsored</span>
+            </div>
+        </aside>
+
+        <!-- ==================== AEO / FAQ SECTION (Semantic HTML for Answer Engines) ==================== -->
+        <section aria-labelledby="faq-heading" class="max-w-4xl mx-auto bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-6 sm:p-10">
+            <h2 id="faq-heading" class="text-2xl font-extrabold text-slate-900 dark:text-white mb-6">
+                Frequently Asked Questions
+            </h2>
+            <div class="space-y-4">
+                <details class="group rounded-2xl bg-slate-50 dark:bg-slate-800/50 p-4 border border-slate-200/60 dark:border-slate-800" open>
+                    <summary class="font-bold text-slate-900 dark:text-white cursor-pointer list-none flex items-center justify-between">
+                        <span>How does OmniConvert process files without uploading them?</span>
+                        <i data-lucide="chevron-down" class="w-4 h-4 transition-transform group-open:rotate-180"></i>
+                    </summary>
+                    <p class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                        OmniConvert uses modern browser technologies including HTML5 Canvas, Web Audio API, PDF-Lib, PDF.js, Tesseract OCR, SheetJS, and JSZip to perform all file transformations directly in your device's memory. Your private photos, PDFs, and spreadsheets never leave your computer or phone.
+                    </p>
+                </details>
+
+                <details class="group rounded-2xl bg-slate-50 dark:bg-slate-800/50 p-4 border border-slate-200/60 dark:border-slate-800">
+                    <summary class="font-bold text-slate-900 dark:text-white cursor-pointer list-none flex items-center justify-between">
+                        <span>Can I convert iPhone HEIC photos and next-gen AVIF images?</span>
+                        <i data-lucide="chevron-down" class="w-4 h-4 transition-transform group-open:rotate-180"></i>
+                    </summary>
+                    <p class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                        Yes! Use the Image Conversions menu to convert Apple HEIC/HEIF photos or AVIF files into universally compatible JPG, PNG, or WEBP formats, as well as generate favicons (ICO) and resize SVG vectors.
+                    </p>
+                </details>
+
+                <details class="group rounded-2xl bg-slate-50 dark:bg-slate-800/50 p-4 border border-slate-200/60 dark:border-slate-800">
+                    <summary class="font-bold text-slate-900 dark:text-white cursor-pointer list-none flex items-center justify-between">
+                        <span>What PDF tools and OCR features are included?</span>
+                        <i data-lucide="chevron-down" class="w-4 h-4 transition-transform group-open:rotate-180"></i>
+                    </summary>
+                    <p class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                        You can combine multiple images into a single multi-page PDF, render PDF pages as high-resolution JPG/PNG images, convert Markdown/HTML/Text to PDF, merge or split PDFs, rotate pages, add watermarks/page numbers, and extract editable text from scanned images or PDFs using built-in Tesseract OCR.
+                    </p>
+                </details>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 py-8 mt-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-slate-500 dark:text-slate-400">
+            <div class="flex items-center gap-2">
+                <span class="font-extrabold text-slate-900 dark:text-white">OmniConvert</span>
+                <span>• Universal Client-Side File Converter</span>
+            </div>
+            <div>
+                100% Local Browser Execution • Built for Desktop & Mobile
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== JAVASCRIPT APPLICATION LOGIC ==================== -->
+    <script>
+        // Configure PDF.js worker
+        if (window.pdfjsLib) {
+            pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+        }
+
+        // ==================== MASTER TOOL REGISTRY (ALL 6 CATEGORIES) ====================
+        const CATEGORIES = [
+            {
+                id: 'cat-image',
+                number: '1',
+                name: 'Image Conversions',
+                icon: 'image',
+                color: 'brand',
+                badgeClass: 'text-brand-600 dark:text-brand-400',
+                bgClass: 'bg-brand-100 dark:bg-brand-900/50 text-brand-600 dark:text-brand-400',
+                tools: [
+                    {
+                        id: 'img-standard',
+                        title: 'Standard Image Formats',
+                        subtitle: 'JPG ↔ PNG ↔ WEBP ↔ BMP ↔ ICO (Favicon)',
+                        accept: 'image/jpeg,image/png,image/webp,image/bmp,image/x-icon,.ico',
+                        hint: 'Supports JPG, JPEG, PNG, WEBP, BMP, ICO • Batch supported',
+                        mode: 'file',
+                        icon: 'refresh-cw'
+                    },
+                    {
+                        id: 'img-heic',
+                        title: 'Modern & Apple Formats (HEIC)',
+                        subtitle: 'HEIC / HEIF (iPhone photos) → JPG / PNG / WEBP',
+                        accept: '.heic,.heif,image/heic,image/heif',
+                        hint: 'Select iPhone .HEIC or .HEIF photos to convert to JPG, PNG, or WEBP',
+                        mode: 'file',
+                        icon: 'smartphone'
+                    },
+                    {
+                        id: 'img-avif',
+                        title: 'Next-Gen Formats (AVIF)',
+                        subtitle: 'AVIF ↔ JPG / PNG / WEBP',
+                        accept: '.avif,image/avif,image/jpeg,image/png,image/webp',
+                        hint: 'Convert AVIF to JPG/PNG/WEBP or encode standard images to AVIF/WEBP',
+                        mode: 'file',
+                        icon: 'sparkles'
+                    },
+                    {
+                        id: 'img-svg',
+                        title: 'Vector to Raster (SVG)',
+                        subtitle: 'SVG → PNG / JPG / WEBP (Custom Resolution)',
+                        accept: '.svg,image/svg+xml',
+                        hint: 'Upload .SVG vector graphics and export at any custom pixel width/height',
+                        mode: 'file',
+                        icon: 'pen-tool'
+                    },
+                    {
+                        id: 'img-optimize',
+                        title: 'Image Optimization (Compress & Resize)',
+                        subtitle: 'Reduce File Size, Adjust Quality & Resize Dimensions',
+                        accept: 'image/*',
+                        hint: 'Upload any image to compress quality, resize width/height, or crop to square',
+                        mode: 'file',
+                        icon: 'sliders'
+                    }
+                ]
+            },
+            {
+                id: 'cat-pdf',
+                number: '2',
+                name: 'PDF & Document Operations',
+                icon: 'file-text',
+                color: 'rose',
+                badgeClass: 'text-rose-600 dark:text-rose-400',
+                bgClass: 'bg-rose-100 dark:bg-rose-900/50 text-rose-600 dark:text-rose-400',
+                tools: [
+                    {
+                        id: 'pdf-from-img',
+                        title: 'Images to PDF',
+                        subtitle: 'JPG / PNG / WEBP → Single Multi-Page PDF',
+                        accept: 'image/jpeg,image/png,image/webp',
+                        hint: 'Select multiple images to combine into one multi-page PDF document',
+                        mode: 'file',
+                        icon: 'images'
+                    },
+                    {
+                        id: 'pdf-to-img',
+                        title: 'PDF to Images',
+                        subtitle: 'PDF → Individual JPG / PNG Pages',
+                        accept: 'application/pdf,.pdf',
+                        hint: 'Upload a PDF file to render every page into downloadable JPG or PNG images',
+                        mode: 'file',
+                        icon: 'file-image'
+                    },
+                    {
+                        id: 'pdf-from-text',
+                        title: 'Text / Web to PDF',
+                        subtitle: 'Markdown / HTML / Plain Text → PDF',
+                        accept: '.txt,.md,.html',
+                        hint: 'Type or paste Markdown, HTML, or Plain Text below to generate a clean PDF',
+                        mode: 'text',
+                        icon: 'file-code'
+                    },
+                    {
+                        id: 'pdf-manipulate',
+                        title: 'PDF Manipulation (Merge, Split, Rotate, Watermark)',
+                        subtitle: 'Merge PDFs, Extract Pages, Rotate, Add Watermark / Page Numbers',
+                        accept: 'application/pdf,.pdf',
+                        hint: 'Upload 1 PDF to Split/Rotate/Watermark, or multiple PDFs to Merge',
+                        mode: 'file',
+                        icon: 'layers'
+                    },
+                    {
+                        id: 'pdf-ocr',
+                        title: 'OCR (Image / Scanned PDF to Text)',
+                        subtitle: 'Scanned PDF / Image → Editable Text (TXT)',
+                        accept: 'image/*,application/pdf,.pdf',
+                        hint: 'Upload a scanned image or PDF page to extract editable text via Tesseract OCR',
+                        mode: 'file',
+                        icon: 'scan-text'
+                    }
+                ]
+            },
+            {
+                id: 'cat-data',
+                number: '3',
+                name: 'Data & Spreadsheet Conversions',
+                icon: 'table',
+                color: 'emerald',
+                badgeClass: 'text-emerald-600 dark:text-emerald-400',
+                bgClass: 'bg-emerald-100 dark:bg-emerald-900/50 text-emerald-600 dark:text-emerald-400',
+                tools: [
+                    {
+                        id: 'data-spreadsheet',
+                        title: 'Spreadsheets (Excel ↔ CSV ↔ TSV)',
+                        subtitle: 'XLSX / XLS ↔ CSV ↔ TSV',
+                        accept: '.xlsx,.xls,.csv,.tsv',
+                        hint: 'Upload Excel (.xlsx, .xls), .csv, or .tsv files to convert between spreadsheet formats',
+                        mode: 'file',
+                        icon: 'sheet'
+                    },
+                    {
+                        id: 'data-dev',
+                        title: 'Developer Data Formats',
+                        subtitle: 'JSON ↔ CSV / Excel (XLSX)',
+                        accept: '.json,.csv,.xlsx,.xls',
+                        hint: 'Upload a JSON array or CSV/Excel file to convert seamlessly',
+                        mode: 'file',
+                        icon: 'braces'
+                    },
+                    {
+                        id: 'data-markup',
+                        title: 'Markup & Config Formats',
+                        subtitle: 'JSON ↔ XML ↔ YAML',
+                        accept: '.json,.xml,.yaml,.yml',
+                        hint: 'Upload or paste JSON, XML, or YAML configuration files',
+                        mode: 'both',
+                        icon: 'file-json'
+                    },
+                    {
+                        id: 'data-html-table',
+                        title: 'Web Tables Generator',
+                        subtitle: 'CSV / JSON / Excel → Clean HTML Table',
+                        accept: '.csv,.json,.xlsx,.xls',
+                        hint: 'Upload CSV, JSON, or Excel to generate responsive HTML <table> markup',
+                        mode: 'file',
+                        icon: 'code'
+                    }
+                ]
+            },
+            {
+                id: 'cat-media',
+                number: '4',
+                name: 'Audio & Video Conversions',
+                icon: 'film',
+                color: 'amber',
+                badgeClass: 'text-amber-600 dark:text-amber-400',
+                bgClass: 'bg-amber-100 dark:bg-amber-900/50 text-amber-600 dark:text-amber-400',
+                tools: [
+                    {
+                        id: 'media-extract',
+                        title: 'Video to Audio (Extract Audio)',
+                        subtitle: 'MP4 / MKV / MOV / AVI → MP3 / WAV / OGG',
+                        accept: 'video/*,.mp4,.mkv,.mov,.avi,.webm',
+                        hint: 'Upload a video file to extract its audio track into MP3 or WAV',
+                        mode: 'file',
+                        icon: 'music'
+                    },
+                    {
+                        id: 'media-video',
+                        title: 'Video Format Conversions',
+                        subtitle: 'MP4 ↔ WEBM ↔ MOV ↔ AVI',
+                        accept: 'video/*,.mp4,.webm,.mov,.avi',
+                        hint: 'Upload a video file to transcode/record into WEBM or MP4 container',
+                        mode: 'file',
+                        icon: 'video'
+                    },
+                    {
+                        id: 'media-gif',
+                        title: 'Video to Animation (GIF)',
+                        subtitle: 'MP4 / WEBM → Animated GIF',
+                        accept: 'video/*,.mp4,.webm,.mov',
+                        hint: 'Upload a short video clip to capture frames and encode an Animated GIF',
+                        mode: 'file',
+                        icon: 'clapperboard'
+                    },
+                    {
+                        id: 'media-audio',
+                        title: 'Audio Format Conversions',
+                        subtitle: 'WAV ↔ MP3 ↔ OGG ↔ FLAC ↔ M4A',
+                        accept: 'audio/*,.wav,.mp3,.ogg,.flac,.m4a',
+                        hint: 'Upload any audio file to convert between MP3 and uncompressed WAV',
+                        mode: 'file',
+                        icon: 'headphones'
+                    },
+                    {
+                        id: 'media-edit',
+                        title: 'Media Editing (Trim & Compress)',
+                        subtitle: 'Trim Audio/Video Start-End & Reduce Bitrate',
+                        accept: 'audio/*,video/*',
+                        hint: 'Upload audio or video to trim specific start/end seconds and compress bitrate',
+                        mode: 'file',
+                        icon: 'scissors'
+                    }
+                ]
+            },
+            {
+                id: 'cat-archive',
+                number: '5',
+                name: 'Archive & Compression Files',
+                icon: 'archive',
+                color: 'purple',
+                badgeClass: 'text-purple-600 dark:text-purple-400',
+                bgClass: 'bg-purple-100 dark:bg-purple-900/50 text-purple-600 dark:text-purple-400',
+                tools: [
+                    {
+                        id: 'arch-create',
+                        title: 'Create ZIP Archive',
+                        subtitle: 'Multiple Files / Folders → Single Compressed ZIP',
+                        accept: '*/*',
+                        hint: 'Select multiple files of any type to bundle into a compressed .ZIP archive',
+                        mode: 'file',
+                        icon: 'folder-plus'
+                    },
+                    {
+                        id: 'arch-extract',
+                        title: 'Extract Archive',
+                        subtitle: 'ZIP → Extract & Download Individual Files',
+                        accept: '.zip,application/zip,application/x-zip-compressed',
+                        hint: 'Upload a .ZIP file to inspect its contents and download individual files',
+                        mode: 'file',
+                        icon: 'folder-open'
+                    },
+                    {
+                        id: 'arch-convert',
+                        title: 'Archive Repackage & Recompress',
+                        subtitle: 'Optimize Compression Level → Standard ZIP',
+                        accept: '.zip,application/zip',
+                        hint: 'Upload an archive to re-compress at maximum DEFLATE level into a clean ZIP',
+                        mode: 'file',
+                        icon: 'package-check'
+                    }
+                ]
+            },
+            {
+                id: 'cat-dev',
+                number: '6',
+                name: 'Text, Code & Encoding',
+                icon: 'terminal',
+                color: 'cyan',
+                badgeClass: 'text-cyan-600 dark:text-cyan-400',
+                bgClass: 'bg-cyan-100 dark:bg-cyan-900/50 text-cyan-600 dark:text-cyan-400',
+                tools: [
+                    {
+                        id: 'dev-base64',
+                        title: 'Base64 Encoding & Decoding',
+                        subtitle: 'Image / File / Text ↔ Base64 String',
+                        accept: '*/*',
+                        hint: 'Upload any file/image to encode to Base64, or paste Base64 text below to decode',
+                        mode: 'both',
+                        icon: 'binary'
+                    },
+                    {
+                        id: 'dev-markdown',
+                        title: 'Web & Markdown Converter',
+                        subtitle: 'Markdown ↔ HTML',
+                        accept: '.md,.html,.txt',
+                        hint: 'Convert Markdown syntax to clean HTML or strip HTML tags back to Markdown',
+                        mode: 'text',
+                        icon: 'file-code-2'
+                    },
+                    {
+                        id: 'dev-utils',
+                        title: 'Developer Utilities (URL, JWT, JSON)',
+                        subtitle: 'URL Encode/Decode, JWT Token Decoder, JSON Formatter/Minifier',
+                        accept: '.json,.txt',
+                        hint: 'Paste a URL, JWT Token, or raw JSON string below',
+                        mode: 'text',
+                        icon: 'key-round'
+                    },
+                    {
+                        id: 'dev-qr',
+                        title: 'QR Code Generator',
+                        subtitle: 'Text / URL / Wi-Fi Details → QR Code (PNG / SVG)',
+                        accept: '',
+                        hint: 'Enter text, a website URL, or Wi-Fi credentials to generate a high-res QR code',
+                        mode: 'text',
+                        icon: 'qr-code'
+                    }
+                ]
+            }
+        ];
+
+        // ==================== APPLICATION STATE ====================
+        let currentToolId = 'img-standard';
+        let selectedFiles = [];
+        let generatedResults = []; // { name, blob, url, sizeText }
+        let lastOutputText = '';
+        let lastOutputExt = 'txt';
+
+        // ==================== INITIALIZATION ====================
+        document.addEventListener('DOMContentLoaded', () => {
+            lucide.createIcons();
+            buildNavigationAndDirectory();
+            setupDragAndDrop();
+            selectTool('img-standard');
+        });
+
+        // ==================== THEME TOGGLE ====================
+        function toggleTheme() {
+            const htmlEl = document.documentElement;
+            const isDark = htmlEl.classList.toggle('dark');
+            localStorage.setItem('omniconvert-theme', isDark ? 'dark' : 'light');
+        }
+
+        // ==================== MOBILE DRAWER CONTROLS ====================
+        function openMobileMenu() {
+            const backdrop = document.getElementById('mobileDrawerBackdrop');
+            const drawer = document.getElementById('mobileDrawer');
+            backdrop.classList.remove('hidden');
+            setTimeout(() => {
+                backdrop.classList.remove('opacity-0');
+                drawer.classList.remove('translate-x-full');
+            }, 10);
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeMobileMenu() {
+            const backdrop = document.getElementById('mobileDrawerBackdrop');
+            const drawer = document.getElementById('mobileDrawer');
+            backdrop.classList.add('opacity-0');
+            drawer.classList.add('translate-x-full');
+            setTimeout(() => {
+                backdrop.classList.add('hidden');
+            }, 300);
+            document.body.style.overflow = '';
+        }
+
+        // ==================== POPULATE MOBILE MENU, SELECT & DIRECTORY ====================
+        function buildNavigationAndDirectory() {
+            const mobileContainer = document.getElementById('mobileAccordionContainer');
+            const quickSelect = document.getElementById('quickToolSelect');
+            const cardsGrid = document.getElementById('categoryCardsGrid');
+
+            mobileContainer.innerHTML = '';
+            quickSelect.innerHTML = '';
+            cardsGrid.innerHTML = '';
+
+            CATEGORIES.forEach(cat => {
+                // 1. Mobile Drawer Accordion Item
+                const details = document.createElement('details');
+                details.className = 'group rounded-2xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200/70 dark:border-slate-800 overflow-hidden';
+                details.open = cat.number === '1';
+
+                const summary = document.createElement('summary');
+                summary.className = 'flex items-center justify-between p-3.5 font-bold text-sm text-slate-900 dark:text-white cursor-pointer list-none';
+                summary.innerHTML = `
+                    <div class="flex items-center gap-2.5">
+                        <span class="w-7 h-7 rounded-lg ${cat.bgClass} flex items-center justify-center">
+                            <i data-lucide="${cat.icon}" class="w-4 h-4"></i>
+                        </span>
+                        <span>${cat.number}. ${cat.name}</span>
+                    </div>
+                    <i data-lucide="chevron-down" class="w-4 h-4 text-slate-400 transition-transform group-open:rotate-180"></i>
+                `;
+                details.appendChild(summary);
+
+                const subList = document.createElement('div');
+                subList.className = 'px-2 pb-2 space-y-1 border-t border-slate-200/50 dark:border-slate-800 pt-2';
+
+                // 2. Quick Select Optgroup
+                const optGroup = document.createElement('optgroup');
+                optGroup.label = `${cat.number}. ${cat.name}`;
+
+                // 3. Directory Card
+                const card = document.createElement('article');
+                card.className = 'bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-6 shadow-sm hover:shadow-md transition flex flex-col';
+                let cardItemsHtml = '';
+
+                cat.tools.forEach(tool => {
+                    // Mobile button
+                    const mBtn = document.createElement('button');
+                    mBtn.type = 'button';
+                    mBtn.className = 'w-full text-left p-2.5 rounded-xl hover:bg-white dark:hover:bg-slate-800 transition flex items-start gap-2.5';
+                    mBtn.onclick = () => {
+                        selectTool(tool.id);
+                        closeMobileMenu();
+                        document.getElementById('workspaceSection').scrollIntoView({ behavior: 'smooth' });
+                    };
+                    mBtn.innerHTML = `
+                        <i data-lucide="${tool.icon}" class="w-4 h-4 mt-0.5 ${cat.badgeClass} shrink-0"></i>
+                        <div>
+                            <div class="text-xs font-bold text-slate-800 dark:text-slate-100">${tool.title}</div>
+                            <div class="text-[11px] text-slate-500 dark:text-slate-400">${tool.subtitle}</div>
+                        </div>
+                    `;
+                    subList.appendChild(mBtn);
+
+                    // Select option
+                    const opt = document.createElement('option');
+                    opt.value = tool.id;
+                    opt.textContent = `${tool.title}`;
+                    optGroup.appendChild(opt);
+
+                    // Directory card link
+                    cardItemsHtml += `
+                        <li>
+                            <button onclick="selectTool('${tool.id}'); document.getElementById('workspaceSection').scrollIntoView({behavior:'smooth'});" class="w-full text-left p-2.5 rounded-xl hover:bg-slate-50 dark:hover:bg-slate-800/80 transition group flex items-center justify-between gap-2">
+                                <div>
+                                    <div class="text-sm font-semibold text-slate-800 dark:text-slate-200 group-hover:text-brand-600 dark:group-hover:text-brand-400 transition">${tool.title}</div>
+                                    <div class="text-xs text-slate-500 dark:text-slate-400">${tool.subtitle}</div>
+                                </div>
+                                <i data-lucide="arrow-right" class="w-4 h-4 text-slate-400 group-hover:translate-x-1 transition-transform shrink-0"></i>
+                            </button>
+                        </li>
+                    `;
+                });
+
+                details.appendChild(subList);
+                mobileContainer.appendChild(details);
+                quickSelect.appendChild(optGroup);
+
+                card.innerHTML = `
+                    <div class="flex items-center gap-3 mb-4 pb-3 border-b border-slate-100 dark:border-slate-800">
+                        <div class="w-10 h-10 rounded-xl ${cat.bgClass} flex items-center justify-center shrink-0">
+                            <i data-lucide="${cat.icon}" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <span class="text-xs font-bold uppercase tracking-wider ${cat.badgeClass}">Category ${cat.number}</span>
+                            <h3 class="text-lg font-bold text-slate-900 dark:text-white">${cat.name}</h3>
+                        </div>
+                    </div>
+                    <ul class="space-y-1 flex-1">
+                        ${cardItemsHtml}
+                    </ul>
+                `;
+                cardsGrid.appendChild(card);
+            });
+
+            lucide.createIcons();
+        }
+
+        // ==================== SELECT & CONFIGURE TOOL ====================
+        function findToolById(toolId) {
+            for (const cat of CATEGORIES) {
+                const found = cat.tools.find(t => t.id === toolId);
+                if (found) return { category: cat, tool: found };
+            }
+            return { category: CATEGORIES[0], tool: CATEGORIES[0].tools[0] };
+        }
+
+        function resetToHome() {
+            selectTool('img-standard');
+            clearFiles();
+            hideOutput();
+            hideStatus();
+        }
+
+        function selectTool(toolId) {
+            currentToolId = toolId;
+            const { category, tool } = findToolById(toolId);
+
+            // Sync Quick Select Dropdown
+            document.getElementById('quickToolSelect').value = toolId;
+
+            // Update Header Info
+            const iconWrap = document.getElementById('toolIconWrapper');
+            iconWrap.className = `w-10 h-10 rounded-xl ${category.bgClass} flex items-center justify-center`;
+            iconWrap.innerHTML = `<i data-lucide="${tool.icon}" class="w-5 h-5"></i>`;
+
+            const badge = document.getElementById('toolCategoryBadge');
+            badge.className = `text-xs font-bold uppercase tracking-wider ${category.badgeClass}`;
+            badge.textContent = `${category.number}. ${category.name}`;
+
+            document.getElementById('toolTitle').textContent = `${tool.title} (${tool.subtitle})`;
+            document.getElementById('dropZoneHint').textContent = tool.hint;
+
+            // Configure File Input & Text Input Visibility
+            const fileInput = document.getElementById('fileInput');
+            fileInput.accept = tool.accept || '*/*';
+
+            const fileContainer = document.getElementById('fileInputContainer');
+            const textContainer = document.getElementById('textInputContainer');
+
+            if (tool.mode === 'file') {
+                fileContainer.classList.remove('hidden');
+                textContainer.classList.add('hidden');
+            } else if (tool.mode === 'text') {
+                fileContainer.classList.add('hidden');
+                textContainer.classList.remove('hidden');
+            } else {
+                fileContainer.classList.remove('hidden');
+                textContainer.classList.remove('hidden');
+            }
+
+            renderToolOptions(toolId);
+            hideOutput();
+            hideStatus();
+            lucide.createIcons();
+        }
+
+        // ==================== DYNAMIC OPTIONS PER TOOL ====================
+        function renderToolOptions(toolId) {
+            const panel = document.getElementById('toolOptionsPanel');
+            let html = '';
+
+            switch (toolId) {
+                case 'img-standard':
+                case 'img-heic':
+                case 'img-avif':
+                    html = `
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Target Output Format</label>
+                                <select id="optImgFormat" class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-sm font-semibold">
+                                    <option value="image/jpeg">JPG / JPEG (.jpg)</option>
+                                    <option value="image/png">PNG (.png)</option>
+                                    <option value="image/webp">WEBP (.webp)</option>
+                                    <option value="image/bmp">BMP (.bmp)</option>
+                                    <option value="image/x-icon">ICO Favicon 64x64 (.ico)</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Quality: <span id="qualVal">90</span>%</label>
+                                <input id="optImgQuality" type="range" min="10" max="100" value="90" oninput="document.getElementById('qualVal').textContent=this.value" class="w-full accent-brand-600 mt-2">
+                            </div>
+                        </div>
+                    `;
+                    break;
+
+                case 'img-svg':
+                    html = `
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                            <div>
+                                <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Raster Format</label>
+                                <select id="optSvgFormat" class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-sm font-semibold">
+                                    <option value="image/png">PNG (Transparent)</option>
+                                    <option value="image/jpeg">JPG (White BG)</option>
+                                    <option value="image/webp">WEBP</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Output Width (px)</label>
+                                <input id="optSvgWidth" type="number" value="1024" min="16" max="8192" class="w-full px-3.5 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-sm font-semibold">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Output Height (px)</label>
+                                <input id="optSvgHeight" type="number" value="1024" min="16" max="8192" class="w-full px-3.5 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-sm font-semibold">
+                            </div>
+                        </div>
+                    `;
+                    break;
+
+                case 'img-optimize':
+                    html = `
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                            <div>
+                                <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Compression Quality: <span id="optCompVal">65</span>%</label>
+                                <input id="optCompQuality" type="range" min="10" max="95" value="65" oninput="document.getElementById('optCompVal').textContent=this.value" class="w-full accent-brand-600 mt-2">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Max Width (px, optional)</label>
+                                <input id="optResizeW" type="number" placeholder="Keep original" class="w-full px-3.5 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-sm">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Crop Mode</label>
+                                <select id="optCropMode" class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-sm font-semibold">
+                                    <option value="none">No Crop (Preserve Aspect)</option>
+                                    <option value="square">Center Square Crop (1:1)</option>
+                                </select>
+                            </div>
+                        </div>
+                    `;
+                    break;
+
+                case 'pdf-from-img':
+                    html = `
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Page Orientation</label>
+                                <select id="optPdfOrient" class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-sm font-semibold">
+                                    <option value="portrait">Portrait (A4)</option>
+                                    <option value="landscape">Landscape (A4)</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Image Margin</label>
+                                <select id="optPdfMargin" class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-sm font-semibold">
+                                    <option value="10">Standard Margin (10mm)</option>
+                                    <option value="0">Full Bleed (No Margin)</option>
+                                </select>
+                            </div>
+                        </div>
+                    `;
+                    break;
+
+                case 'pdf-to-img':
+                    html = `
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Image Format</label>
+                                <select id="optPdfImgFmt" class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-sm font-semibold">
+                                    <option value="image/jpeg">JPG (.jpg)</option>
+                                    <option value="image/png">PNG (.png)</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Render Resolution Scale</label>
+                                <select id="optPdfScale" class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-sm font-semibold">
+                                    <option value="1.5">Standard (1.5x)</option>
+                                    <option value="2.5">High Definition (2.5x)</option>
+                                </select>
+                            </div>
+                        </div>
+                    `;
+                    break;
+
+                case 'pdf-from-text':
+                    html = `
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Input Source Type</label>
+                                <select id="optTextPdfType" class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-sm font-semibold">
+                                    <option value="markdown">Markdown (.md)</option>
+                                    <option value="html">HTML Code (.html)</option>
+                                    <option value="plain">Plain Text (.txt)</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Document Title</label>
+                                <input id="optTextPdfTitle" type="text" value="OmniConvert Document" class="w-full px-3.5 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-sm">
+                            </div>
+                        </div>
+                    `;
+                    break;
+
+                case 'pdf-manipulate':
+                    html = `
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">PDF Operation</label>
+                                <select id="optPdfOp" onchange="togglePdfOpExtra()" class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-sm font-semibold">
+                                    <option value="merge">Merge Multiple PDFs into One</option>
+                                    <option value="split">Split / Extract Specific Pages</option>
+                                    <option value="rotate">Rotate All Pages (90° Clockwise)</option>
+                                    <option value="watermark">Add Diagonal Watermark & Page Numbers</option>
+                                </select>
+                            </div>
+                            <div id="pdfOpExtra">
+                                <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Page Range / Watermark Text</label>
+                                <input id="optPdfParam" type="text" placeholder="e.g. 1-3, 5 or CONFIDENTIAL" class="w-full px-3.5 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-sm">
+                            </div>
+                        </div>
+                    `;
+                    break;
+
+                case 'pdf-ocr':
+                    html = `
+                        <div class="flex items-center justify-between text-sm">
+                            <span class="font-semibold text-slate-700 dark:text-slate-300">OCR Engine: Tesseract.js (English + Layout Recognition)</span>
+                            <span class="text-xs text-slate-500">Extracts editable text from images or page 1 of PDF</span>
+                        </div>
+                    `;
+                    break;
+
+                case 'data-spreadsheet':
+                    html = `
+                        <div>
+                            <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Target Spreadsheet Format</label>
+                            <select id="optSheetFmt" class="w-full sm:w-72 px-3.5 py-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-sm font-semibold">
+                                <option value="xlsx">Excel Workbook (.xlsx)</option>
+                                <option value="csv">Comma-Separated Values (.csv)</option>
+                                <option value="tsv">Tab-Separated Values (.tsv)</option>
+                            </select>
+                        </div>
+                    `;
+                    break;
+
+                case 'data-dev':
+                    html = `
+                        <div>
+                            <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Target Developer / Sheet Format</label>
+                            <select id="optDataDevFmt" class="w-full sm:w-72 px-3.5 py-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-sm font-semibold">
+                                <option value="json">JSON Array (.json)</option>
+                                <option value="csv">CSV File (.csv)</option>
+                                <option value="xlsx">Excel Spreadsheet (.xlsx)</option>
+                            </select>
+                        </div>
+                    `;
+                    break;
+
+                case 'data-markup':
+                    html = `
+                        <div>
+                            <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Target Markup / Config Format</label>
+                            <select id="optMarkupFmt" class="w-full sm:w-72 px-3.5 py-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-sm font-semibold">
+                                <option value="json">JSON (.json)</option>
+                                <option value="yaml">YAML (.yaml)</option>
+                                <option value="xml">XML (.xml)</option>
+                            </select>
+                        </div>
+                    `;
+                    break;
+
+                case 'data-html-table':
+                    html = `
+                        <div class="flex items-center gap-3">
+                            <input id="optHtmlTailwind" type="checkbox" checked class="w-4 h-4 rounded text-brand-600">
+                            <label for="optHtmlTailwind" class="text-sm font-semibold text-slate-700 dark:text-slate-300">Include clean semantic CSS classes on &lt;table&gt;, &lt;th&gt;, and &lt;td&gt;</label>
+                        </div>
+                    `;
+                    break;
+
+                case 'media-extract':
+                case 'media-audio':
+                    html = `
+                        <div>
+                            <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Output Audio Format</label>
+                            <select id="optAudioFmt" class="w-full sm:w-72 px-3.5 py-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-sm font-semibold">
+                                <option value="mp3">MP3 Audio (128kbps - LAME Encoder)</option>
+                                <option value="wav">WAV Uncompressed PCM (.wav)</option>
+                            </select>
+                        </div>
+                    `;
+                    break;
+
+                case 'media-video':
+                    html = `
+                        <div>
+                            <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Output Video Container</label>
+                            <select id="optVideoFmt" class="w-full sm:w-72 px-3.5 py-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-sm font-semibold">
+                                <option value="webm">WEBM (VP8/VP9 Web Video)</option>
+                                <option value="mp4">MP4 Container (.mp4)</option>
+                            </select>
+                        </div>
+                    `;
+                    break;
+
+                case 'media-gif':
+                    html = `
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">GIF Width (px)</label>
+                                <input id="optGifWidth" type="number" value="360" min="120" max="800" class="w-full px-3.5 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-sm font-semibold">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Max Duration to Capture (Seconds)</label>
+                                <input id="optGifDur" type="number" value="4" min="1" max="15" class="w-full px-3.5 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-sm font-semibold">
+                            </div>
+                        </div>
+                    `;
+                    break;
+
+                case 'media-edit':
+                    html = `
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                            <div>
+                                <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Start Time (sec)</label>
+                                <input id="optTrimStart" type="number" value="0" min="0" step="0.5" class="w-full px-3.5 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-sm font-semibold">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">End Time (sec)</label>
+                                <input id="optTrimEnd" type="number" value="10" min="1" step="0.5" class="w-full px-3.5 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-sm font-semibold">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Compression Bitrate</label>
+                                <select id="optMediaBitrate" class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-sm font-semibold">
+                                    <option value="96">Compressed (96 kbps)</option>
+                                    <option value="64">High Compression (64 kbps)</option>
+                                    <option value="128">Standard (128 kbps)</option>
+                                </select>
+                            </div>
+                        </div>
+                    `;
+                    break;
+
+                case 'arch-create':
+                case 'arch-convert':
+                    html = `
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Archive Filename</label>
+                                <input id="optZipName" type="text" value="omniconvert-archive.zip" class="w-full px-3.5 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-sm font-semibold">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">DEFLATE Compression Level (1-9)</label>
+                                <input id="optZipLevel" type="number" value="6" min="1" max="9" class="w-full px-3.5 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-sm font-semibold">
+                            </div>
+                        </div>
+                    `;
+                    break;
+
+                case 'arch-extract':
+                    html = `<p class="text-sm text-slate-600 dark:text-slate-400">Upload a <strong>.ZIP</strong> archive above and click Convert Now to unpack all internal files for individual download.</p>`;
+                    break;
+
+                case 'dev-base64':
+                    html = `
+                        <div>
+                            <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Base64 Operation</label>
+                            <select id="optBase64Op" class="w-full sm:w-80 px-3.5 py-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-sm font-semibold">
+                                <option value="encode-file">Encode Uploaded File / Image → Base64 Data URI</option>
+                                <option value="encode-text">Encode Text → Base64 String</option>
+                                <option value="decode-text">Decode Base64 String → Text / Downloadable File</option>
+                            </select>
+                        </div>
+                    `;
+                    break;
+
+                case 'dev-markdown':
+                    html = `
+                        <div>
+                            <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Conversion Direction</label>
+                            <select id="optMdDir" class="w-full sm:w-72 px-3.5 py-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-sm font-semibold">
+                                <option value="md2html">Markdown → HTML</option>
+                                <option value="html2md">HTML → Clean Markdown</option>
+                            </select>
+                        </div>
+                    `;
+                    break;
+
+                case 'dev-utils':
+                    html = `
+                        <div>
+                            <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Utility Action</label>
+                            <select id="optDevUtil" class="w-full sm:w-80 px-3.5 py-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-sm font-semibold">
+                                <option value="json-format">JSON Formatter (Prettify 2 spaces)</option>
+                                <option value="json-minify">JSON Minifier (Compact)</option>
+                                <option value="url-encode">URL Encode (encodeURIComponent)</option>
+                                <option value="url-decode">URL Decode (decodeURIComponent)</option>
+                                <option value="jwt-decode">JWT Token Decoder (Header & Payload)</option>
+                            </select>
+                        </div>
+                    `;
+                    break;
+
+                case 'dev-qr':
+                    html = `
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">QR Code Size (px)</label>
+                                <select id="optQrSize" class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-sm font-semibold">
+                                    <option value="256">256 x 256 px</option>
+                                    <option value="512">512 x 512 px (High Res)</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Foreground Color</label>
+                                <input id="optQrColor" type="color" value="#0f172a" class="w-full h-10 p-1 rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 cursor-pointer">
+                            </div>
+                        </div>
+                    `;
+                    break;
+            }
+
+            panel.innerHTML = html;
+        }
+
+        function loadSampleText() {
+            const area = document.getElementById('sourceTextArea');
+            if (currentToolId === 'pdf-from-text' || currentToolId === 'dev-markdown') {
+                area.value = `# OmniConvert Report\n\nWelcome to **OmniConvert**, the 100% browser-based file conversion suite.\n\n## Key Highlights\n- Zero server uploads for maximum privacy\n- Instant conversion across 6 categories\n- Works on mobile and desktop devices`;
+            } else if (currentToolId === 'data-markup') {
+                area.value = `{\n  "app": "OmniConvert",\n  "version": 2.0,\n  "clientSideOnly": true,\n  "categories": ["Images", "PDF", "Data", "Media", "Archive", "Dev"]\n}`;
+            } else if (currentToolId === 'dev-utils') {
+                const util = document.getElementById('optDevUtil')?.value;
+                if (util === 'jwt-decode') {
+                    area.value = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6Ik9tbmlDb252ZXJ0IFVzZXIiLCJpYXQiOjE3MzM4MTc2MDB9.SflKxwRJSMeKKF2QT4fwpMeJf36POk6yJV_adQssw5c';
+                } else if (util?.startsWith('url')) {
+                    area.value = 'https://omniconvert.example.com/search?q=hello world & format=pdf';
+                } else {
+                    area.value = '{"name":"OmniConvert","active":true,"items":[1,2,3]}';
+                }
+            } else if (currentToolId === 'dev-qr') {
+                area.value = 'https://omniconvert.example.com';
+            } else if (currentToolId === 'dev-base64') {
+                area.value = 'Hello from OmniConvert Base64 Encoder!';
+            }
+        }
+
+        // ==================== DRAG & DROP + FILE LIST HANDLING ====================
+        function setupDragAndDrop() {
+            const dropZone = document.getElementById('dropZone');
+            const fileInput = document.getElementById('fileInput');
+
+            ['dragenter', 'dragover', 'dragleave', 'drop'].forEach(eventName => {
+                dropZone.addEventListener(eventName, e => {
+                    e.preventDefault();
+                    e.stopPropagation();
+                }, false);
+            });
+
+            ['dragenter', 'dragover'].forEach(eventName => {
+                dropZone.addEventListener(eventName, () => dropZone.classList.add('drop-zone-active'), false);
+            });
+
+            ['dragleave', 'drop'].forEach(eventName => {
+                dropZone.addEventListener(eventName, () => dropZone.classList.remove('drop-zone-active'), false);
+            });
+
+            dropZone.addEventListener('drop', e => {
+                const files = Array.from(e.dataTransfer.files);
+                addFiles(files);
+            });
+
+            fileInput.addEventListener('change', e => {
+                const files = Array.from(e.target.files);
+                addFiles(files);
+                fileInput.value = '';
+            });
+        }
+
+        function addFiles(files) {
+            if (!files.length) return;
+            selectedFiles = [...selectedFiles, ...files];
+            renderFileList();
+            hideStatus();
+        }
+
+        function removeFile(index) {
+            selectedFiles.splice(index, 1);
+            renderFileList();
+        }
+
+        function clearFiles() {
+            selectedFiles = [];
+            renderFileList();
+        }
+
+        function formatBytes(bytes) {
+            if (bytes === 0) return '0 Bytes';
+            const k = 1024;
+            const sizes = ['Bytes', 'KB', 'MB', 'GB'];
+            const i = Math.floor(Math.log(bytes) / Math.log(k));
+            return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
+        }
+
+        function renderFileList() {
+            const wrapper = document.getElementById('fileListWrapper');
+            const list = document.getElementById('fileList');
+            const countSpan = document.getElementById('fileCount');
+
+            if (selectedFiles.length === 0) {
+                wrapper.classList.add('hidden');
+                return;
+            }
+
+            wrapper.classList.remove('hidden');
+            countSpan.textContent = selectedFiles.length;
+            list.innerHTML = '';
+
+            selectedFiles.forEach((file, idx) => {
+                const li = document.createElement('li');
+                li.className = 'flex items-center justify-between p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 text-sm';
+                li.innerHTML = `
+                    <div class="flex items-center gap-2.5 truncate pr-2">
+                        <i data-lucide="file" class="w-4 h-4 text-brand-500 shrink-0"></i>
+                        <span class="font-medium truncate">${file.name}</span>
+                        <span class="text-xs text-slate-400 shrink-0">(${formatBytes(file.size)})</span>
+                    </div>
+                    <button type="button" onclick="removeFile(${idx})" class="p-1 text-slate-400 hover:text-rose-500 transition" title="Remove file">
+                        <i data-lucide="trash-2" class="w-4 h-4"></i>
+                    </button>
+                `;
+                list.appendChild(li);
+            });
+            lucide.createIcons();
+        }
+
+        // ==================== STATUS & PROGRESS HELPERS ====================
+        function showStatus(msg, type = 'info') {
+            const banner = document.getElementById('statusBanner');
+            const text = document.getElementById('statusText');
+            const icon = document.getElementById('statusIcon');
+
+            banner.classList.remove('hidden', 'bg-rose-50', 'border-rose-200', 'text-rose-800', 'dark:bg-rose-950/50', 'dark:border-rose-800', 'dark:text-rose-200', 'bg-emerald-50', 'border-emerald-200', 'text-emerald-800', 'dark:bg-emerald-950/50', 'dark:border-emerald-800', 'dark:text-emerald-200', 'bg-brand-50', 'border-brand-200', 'text-brand-800', 'dark:bg-brand-950/50', 'dark:border-brand-800', 'dark:text-brand-200');
+
+            if (type === 'error') {
+                banner.classList.add('bg-rose-50', 'border-rose-200', 'text-rose-800', 'dark:bg-rose-950/50', 'dark:border-rose-800', 'dark:text-rose-200');
+                icon.setAttribute('data-lucide', 'alert-circle');
+            } else if (type === 'success') {
+                banner.classList.add('bg-emerald-50', 'border-emerald-200', 'text-emerald-800', 'dark:bg-emerald-950/50', 'dark:border-emerald-800', 'dark:text-emerald-200');
+                icon.setAttribute('data-lucide', 'check-circle');
+            } else {
+                banner.classList.add('bg-brand-50', 'border-brand-200', 'text-brand-800', 'dark:bg-brand-950/50', 'dark:border-brand-800', 'dark:text-brand-200');
+                icon.setAttribute('data-lucide', 'info');
+            }
+
+            text.textContent = msg;
+            lucide.createIcons();
+        }
+
+        function hideStatus() {
+            document.getElementById('statusBanner').classList.add('hidden');
+        }
+
+        function updateProgress(percent, label = 'Processing...') {
+            const wrap = document.getElementById('progressWrapper');
+            wrap.classList.remove('hidden');
+            document.getElementById('progressBar').style.width = `${percent}%`;
+            document.getElementById('progressPercent').textContent = `${Math.round(percent)}%`;
+            document.getElementById('progressLabel').textContent = label;
+        }
+
+        function hideProgress() {
+            document.getElementById('progressWrapper').classList.add('hidden');
+        }
+
+        function hideOutput() {
+            document.getElementById('outputSection').classList.add('hidden');
+            document.getElementById('outputFilesGrid').innerHTML = '';
+            document.getElementById('outputTextWrapper').classList.add('hidden');
+            document.getElementById('outputQrWrapper').classList.add('hidden');
+            document.getElementById('downloadAllZipBtn').classList.add('hidden');
+            generatedResults = [];
+        }
+
+        function addDownloadResult(name, blob) {
+            const url = URL.createObjectURL(blob);
+            generatedResults.push({ name, blob, url, sizeText: formatBytes(blob.size) });
+        }
+
+        function renderDownloadResults() {
+            const outSection = document.getElementById('outputSection');
+            const grid = document.getElementById('outputFilesGrid');
+            const zipBtn = document.getElementById('downloadAllZipBtn');
+
+            outSection.classList.remove('hidden');
+            grid.innerHTML = '';
+
+            if (generatedResults.length > 1) {
+                zipBtn.classList.remove('hidden');
+            }
+
+            generatedResults.forEach(res => {
+                const card = document.createElement('div');
+                card.className = 'p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 flex flex-col justify-between gap-3';
+                card.innerHTML = `
+                    <div class="flex items-start gap-2.5">
+                        <div class="w-9 h-9 rounded-xl bg-emerald-100 dark:bg-emerald-900/40 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0">
+                            <i data-lucide="file-check" class="w-5 h-5"></i>
+                        </div>
+                        <div class="min-w-0 flex-1">
+                            <div class="text-sm font-bold text-slate-900 dark:text-white truncate" title="${res.name}">${res.name}</div>
+                            <div class="text-xs text-slate-500">${res.sizeText}</div>
+                        </div>
+                    </div>
+                    <a href="${res.url}" download="${res.name}" class="w-full inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold transition">
+                        <i data-lucide="download" class="w-3.5 h-3.5"></i>
+                        <span>Download File</span>
+                    </a>
+                `;
+                grid.appendChild(card);
+            });
+            lucide.createIcons();
+        }
+
+        function showTextResult(text, ext = 'txt') {
+            lastOutputText = text;
+            lastOutputExt = ext;
+            document.getElementById('outputSection').classList.remove('hidden');
+            document.getElementById('outputTextWrapper').classList.remove('hidden');
+            document.getElementById('outputTextArea').value = text;
+        }
+
+        function copyOutputText() {
+            const area = document.getElementById('outputTextArea');
+            area.select();
+            document.execCommand('copy');
+            showStatus('Copied converted output to clipboard!', 'success');
+        }
+
+        function downloadTextAsFile() {
+            const blob = new Blob([lastOutputText], { type: 'text/plain;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `omniconvert-output.${lastOutputExt}`;
+            a.click();
+        }
+
+        async function downloadAllResultsAsZip() {
+            if (!generatedResults.length) return;
+            const zip = new JSZip();
+            generatedResults.forEach(item => {
+                zip.file(item.name, item.blob);
+            });
+            const zipBlob = await zip.generateAsync({ type: 'blob' });
+            const url = URL.createObjectURL(zipBlob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'omniconvert-batch.zip';
+            a.click();
+        }
+
+        // ==================== MASTER CONVERSION DISPATCHER ====================
+        async function executeConversion() {
+            hideStatus();
+            hideOutput();
+
+            try {
+                switch (currentToolId) {
+                    // 1. IMAGES
+                    case 'img-standard':
+                    case 'img-heic':
+                    case 'img-avif':
+                        await handleImageConversion();
+                        break;
+                    case 'img-svg':
+                        await handleSvgToRaster();
+                        break;
+                    case 'img-optimize':
+                        await handleImageOptimize();
+                        break;
+
+                    // 2. PDF & DOCS
+                    case 'pdf-from-img':
+                        await handleImagesToPdf();
+                        break;
+                    case 'pdf-to-img':
+                        await handlePdfToImages();
+                        break;
+                    case 'pdf-from-text':
+                        await handleTextToPdf();
+                        break;
+                    case 'pdf-manipulate':
+                        await handlePdfManipulate();
+                        break;
+                    case 'pdf-ocr':
+                        await handlePdfOcr();
+                        break;
+
+                    // 3. DATA & SPREADSHEETS
+                    case 'data-spreadsheet':
+                    case 'data-dev':
+                        await handleSpreadsheetConversion();
+                        break;
+                    case 'data-markup':
+                        await handleMarkupConversion();
+                        break;
+                    case 'data-html-table':
+                        await handleHtmlTableConversion();
+                        break;
+
+                    // 4. AUDIO & VIDEO
+                    case 'media-extract':
+                    case 'media-audio':
+                    case 'media-edit':
+                        await handleAudioProcessing();
+                        break;
+                    case 'media-video':
+                        await handleVideoConversion();
+                        break;
+                    case 'media-gif':
+                        await handleVideoToGif();
+                        break;
+
+                    // 5. ARCHIVES
+                    case 'arch-create':
+                    case 'arch-convert':
+                        await handleCreateZip();
+                        break;
+                    case 'arch-extract':
+                        await handleExtractZip();
+                        break;
+
+                    // 6. TEXT, CODE & DEV
+                    case 'dev-base64':
+                        await handleBase64();
+                        break;
+                    case 'dev-markdown':
+                        await handleMarkdown();
+                        break;
+                    case 'dev-utils':
+                        await handleDevUtils();
+                        break;
+                    case 'dev-qr':
+                        await handleQrGenerator();
+                        break;
+                }
+            } catch (err) {
+                console.error(err);
+                showStatus(`Conversion Error: ${err.message || 'Please check your input file and try again.'}`, 'error');
+            } finally {
+                hideProgress();
+            }
+        }
+
+        // ==================== 1. IMAGE CONVERSION ENGINES ====================
+        function loadImageFromBlob(blob) {
+            return new Promise((resolve, reject) => {
+                const url = URL.createObjectURL(blob);
+                const img = new Image();
+                img.onload = () => {
+                    URL.revokeObjectURL(url);
+                    resolve(img);
+                };
+                img.onerror = () => reject(new Error('Unable to decode image file.'));
+                img.src = url;
+            });
+        }
+
+        async function handleImageConversion() {
+            if (!selectedFiles.length) return showStatus('Please add at least one image file first.', 'error');
+            const targetMime = document.getElementById('optImgFormat').value;
+            const quality = parseInt(document.getElementById('optImgQuality').value, 10) / 100;
+            const extMap = { 'image/jpeg': 'jpg', 'image/png': 'png', 'image/webp': 'webp', 'image/bmp': 'bmp', 'image/x-icon': 'ico' };
+            const outExt = extMap[targetMime] || 'png';
+
+            for (let i = 0; i < selectedFiles.length; i++) {
+                updateProgress(((i + 0.5) / selectedFiles.length) * 100, `Converting ${selectedFiles[i].name}...`);
+                let fileBlob = selectedFiles[i];
+
+                // Handle HEIC/HEIF via heic2any
+                if (fileBlob.name.toLowerCase().endsWith('.heic') || fileBlob.name.toLowerCase().endsWith('.heif')) {
+                    const converted = await heic2any({ blob: fileBlob, toType: 'image/png' });
+                    fileBlob = Array.isArray(converted) ? converted[0] : converted;
+                }
+
+                const img = await loadImageFromBlob(fileBlob);
+                const canvas = document.createElement('canvas');
+                if (targetMime === 'image/x-icon') {
+                    canvas.width = 64;
+                    canvas.height = 64;
+                } else {
+                    canvas.width = img.width;
+                    canvas.height = img.height;
+                }
+
+                const ctx = canvas.getContext('2d');
+                if (targetMime === 'image/jpeg' || targetMime === 'image/bmp') {
+                    ctx.fillStyle = '#FFFFFF';
+                    ctx.fillRect(0, 0, canvas.width, canvas.height);
+                }
+                ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+
+                const exportMime = (targetMime === 'image/x-icon' || targetMime === 'image/bmp') ? 'image/png' : targetMime;
+                const outBlob = await new Promise(res => canvas.toBlob(res, exportMime, quality));
+                const baseName = selectedFiles[i].name.replace(/\.[^/.]+$/, '');
+                addDownloadResult(`${baseName}.${outExt}`, outBlob);
+            }
+
+            renderDownloadResults();
+            showStatus(`Successfully converted ${selectedFiles.length} image(s)!`, 'success');
+        }
+
+        async function handleSvgToRaster() {
+            if (!selectedFiles.length) return showStatus('Please upload an SVG file.', 'error');
+            const format = document.getElementById('optSvgFormat').value;
+            const width = parseInt(document.getElementById('optSvgWidth').value, 10) || 1024;
+            const height = parseInt(document.getElementById('optSvgHeight').value, 10) || 1024;
+            const ext = format === 'image/jpeg' ? 'jpg' : format === 'image/webp' ? 'webp' : 'png';
+
+            for (let i = 0; i < selectedFiles.length; i++) {
+                updateProgress(((i + 1) / selectedFiles.length) * 100, `Rasterizing ${selectedFiles[i].name}...`);
+                const svgText = await selectedFiles[i].text();
+                const svgBlob = new Blob([svgText], { type: 'image/svg+xml;charset=utf-8' });
+                const img = await loadImageFromBlob(svgBlob);
+
+                const canvas = document.createElement('canvas');
+                canvas.width = width;
+                canvas.height = height;
+                const ctx = canvas.getContext('2d');
+                if (format === 'image/jpeg') {
+                    ctx.fillStyle = '#FFFFFF';
+                    ctx.fillRect(0, 0, width, height);
+                }
+                ctx.drawImage(img, 0, 0, width, height);
+
+                const outBlob = await new Promise(res => canvas.toBlob(res, format, 0.92));
+                const baseName = selectedFiles[i].name.replace(/\.[^/.]+$/, '');
+                addDownloadResult(`${baseName}-${width}x${height}.${ext}`, outBlob);
+            }
+            renderDownloadResults();
+            showStatus('SVG rasterized to high-resolution image!', 'success');
+        }
+
+        async function handleImageOptimize() {
+            if (!selectedFiles.length) return showStatus('Please upload at least one image to optimize.', 'error');
+            const quality = parseInt(document.getElementById('optCompQuality').value, 10) / 100;
+            const maxW = parseInt(document.getElementById('optResizeW').value, 10);
+            const cropMode = document.getElementById('optCropMode').value;
+
+            for (let i = 0; i < selectedFiles.length; i++) {
+                updateProgress(((i + 1) / selectedFiles.length) * 100, `Optimizing ${selectedFiles[i].name}...`);
+                const img = await loadImageFromBlob(selectedFiles[i]);
+
+                let sx = 0, sy = 0, sw = img.width, sh = img.height;
+                if (cropMode === 'square') {
+                    const side = Math.min(img.width, img.height);
+                    sx = (img.width - side) / 2;
+                    sy = (img.height - side) / 2;
+                    sw = side;
+                    sh = side;
+                }
+
+                let dw = sw, dh = sh;
+                if (maxW && maxW > 0 && dw > maxW) {
+                    dh = Math.round((maxW / dw) * dh);
+                    dw = maxW;
+                }
+
+                const canvas = document.createElement('canvas');
+                canvas.width = dw;
+                canvas.height = dh;
+                const ctx = canvas.getContext('2d');
+                ctx.drawImage(img, sx, sy, sw, sh, 0, 0, dw, dh);
+
+                const outBlob = await new Promise(res => canvas.toBlob(res, 'image/jpeg', quality));
+                const baseName = selectedFiles[i].name.replace(/\.[^/.]+$/, '');
+                addDownloadResult(`${baseName}-optimized.jpg`, outBlob);
+            }
+            renderDownloadResults();
+            showStatus('Images optimized and compressed!', 'success');
+        }
+
+        // ==================== 2. PDF & DOCUMENT ENGINES ====================
+        async function handleImagesToPdf() {
+            if (!selectedFiles.length) return showStatus('Please select one or more images.', 'error');
+            const { jsPDF } = window.jspdf;
+            const orient = document.getElementById('optPdfOrient').value;
+            const margin = parseInt(document.getElementById('optPdfMargin').value, 10);
+
+            const doc = new jsPDF({ orientation: orient, unit: 'mm', format: 'a4' });
+            const pageW = doc.internal.pageSize.getWidth();
+            const pageH = doc.internal.pageSize.getHeight();
+
+            for (let i = 0; i < selectedFiles.length; i++) {
+                updateProgress(((i + 1) / selectedFiles.length) * 100, `Adding page ${i + 1}...`);
+                if (i > 0) doc.addPage();
+
+                const img = await loadImageFromBlob(selectedFiles[i]);
+                const canvas = document.createElement('canvas');
+                canvas.width = img.width;
+                canvas.height = img.height;
+                const ctx = canvas.getContext('2d');
+                ctx.fillStyle = '#FFFFFF';
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+                ctx.drawImage(img, 0, 0);
+                const dataUrl = canvas.toDataURL('image/jpeg', 0.9);
+
+                const availW = pageW - margin * 2;
+                const availH = pageH - margin * 2;
+                const ratio = Math.min(availW / img.width, availH / img.height);
+                const w = img.width * ratio;
+                const h = img.height * ratio;
+                const x = (pageW - w) / 2;
+                const y = (pageH - h) / 2;
+
+                doc.addImage(dataUrl, 'JPEG', x, y, w, h);
+            }
+
+            const pdfBlob = doc.output('blob');
+            addDownloadResult('omniconvert-images.pdf', pdfBlob);
+            renderDownloadResults();
+            showStatus(`Created multi-page PDF with ${selectedFiles.length} page(s)!`, 'success');
+        }
+
+        async function handlePdfToImages() {
+            if (!selectedFiles.length) return showStatus('Please upload a PDF file.', 'error');
+            const format = document.getElementById('optPdfImgFmt').value;
+            const scale = parseFloat(document.getElementById('optPdfScale').value);
+            const ext = format === 'image/png' ? 'png' : 'jpg';
+
+            const arrayBuffer = await selectedFiles[0].arrayBuffer();
+            const pdf = await pdfjsLib.getDocument({ data: arrayBuffer }).promise;
+            const baseName = selectedFiles[0].name.replace(/\.[^/.]+$/, '');
+
+            for (let pageNum = 1; pageNum <= pdf.numPages; pageNum++) {
+                updateProgress((pageNum / pdf.numPages) * 100, `Rendering page ${pageNum} of ${pdf.numPages}...`);
+                const page = await pdf.getPage(pageNum);
+                const viewport = page.getViewport({ scale });
+
+                const canvas = document.createElement('canvas');
+                canvas.width = viewport.width;
+                canvas.height = viewport.height;
+                const ctx = canvas.getContext('2d');
+
+                await page.render({ canvasContext: ctx, viewport }).promise;
+                const blob = await new Promise(res => canvas.toBlob(res, format, 0.92));
+                addDownloadResult(`${baseName}-page-${pageNum}.${ext}`, blob);
+            }
+
+            renderDownloadResults();
+            showStatus(`Rendered ${pdf.numPages} PDF page(s) to images!`, 'success');
+        }
+
+        async function handleTextToPdf() {
+            const rawText = document.getElementById('sourceTextArea').value.trim();
+            if (!rawText) return showStatus('Please enter some text, Markdown, or HTML first.', 'error');
+
+            const type = document.getElementById('optTextPdfType').value;
+            const title = document.getElementById('optTextPdfTitle').value || 'Document';
+            const { jsPDF } = window.jspdf;
+            const doc = new jsPDF({ unit: 'mm', format: 'a4' });
+
+            let plainContent = rawText;
+            if (type === 'markdown') {
+                const html = marked.parse(rawText);
+                const tmp = document.createElement('div');
+                tmp.innerHTML = html;
+                plainContent = tmp.innerText;
+            } else if (type === 'html') {
+                const tmp = document.createElement('div');
+                tmp.innerHTML = rawText;
+                plainContent = tmp.innerText;
+            }
+
+            doc.setFontSize(18);
+            doc.text(title, 15, 20);
+            doc.setFontSize(11);
+            const lines = doc.splitTextToSize(plainContent, 180);
+            doc.text(lines, 15, 32);
+
+            const pdfBlob = doc.output('blob');
+            addDownloadResult(`${title.toLowerCase().replace(/\s+/g, '-')}.pdf`, pdfBlob);
+            renderDownloadResults();
+            showStatus('Generated PDF from text content!', 'success');
+        }
+
+        async function handlePdfManipulate() {
+            if (!selectedFiles.length) return showStatus('Please upload at least one PDF file.', 'error');
+            const op = document.getElementById('optPdfOp').value;
+            const param = document.getElementById('optPdfParam').value.trim();
+            const { PDFDocument, rgb, degrees, StandardFonts } = PDFLib;
+
+            if (op === 'merge') {
+                if (selectedFiles.length < 2) return showStatus('Please upload at least 2 PDF files to merge.', 'error');
+                const mergedPdf = await PDFDocument.create();
+                for (let i = 0; i < selectedFiles.length; i++) {
+                    updateProgress(((i + 1) / selectedFiles.length) * 100, `Merging ${selectedFiles[i].name}...`);
+                    const bytes = await selectedFiles[i].arrayBuffer();
+                    const pdf = await PDFDocument.load(bytes);
+                    const copiedPages = await mergedPdf.copyPages(pdf, pdf.getPageIndices());
+                    copiedPages.forEach(p => mergedPdf.addPage(p));
+                }
+                const outBytes = await mergedPdf.save();
+                addDownloadResult('merged-document.pdf', new Blob([outBytes], { type: 'application/pdf' }));
+            } else {
+                const bytes = await selectedFiles[0].arrayBuffer();
+                const srcPdf = await PDFDocument.load(bytes);
+                const total = srcPdf.getPageCount();
+
+                if (op === 'split') {
+                    const newPdf = await PDFDocument.create();
+                    const indices = [];
+                    if (!param) {
+                        indices.push(0); // Default page 1
+                    } else {
+                        param.split(',').forEach(part => {
+                            if (part.includes('-')) {
+                                const [s, e] = part.split('-').map(n => parseInt(n.trim(), 10));
+                                for (let p = s; p <= e; p++) if (p >= 1 && p <= total) indices.push(p - 1);
+                            } else {
+                                const p = parseInt(part.trim(), 10);
+                                if (p >= 1 && p <= total) indices.push(p - 1);
+                            }
+                        });
+                    }
+                    const copied = await newPdf.copyPages(srcPdf, indices.length ? indices : [0]);
+                    copied.forEach(p => newPdf.addPage(p));
+                    const outBytes = await newPdf.save();
+                    addDownloadResult('split-pages.pdf', new Blob([outBytes], { type: 'application/pdf' }));
+                } else if (op === 'rotate') {
+                    srcPdf.getPages().forEach(page => {
+                        const curr = page.getRotation().angle;
+                        page.setRotation(degrees((curr + 90) % 360));
+                    });
+                    const outBytes = await srcPdf.save();
+                    addDownloadResult('rotated-document.pdf', new Blob([outBytes], { type: 'application/pdf' }));
+                } else if (op === 'watermark') {
+                    const font = await srcPdf.embedFont(StandardFonts.HelveticaBold);
+                    const wmText = param || 'CONFIDENTIAL';
+                    const pages = srcPdf.getPages();
+                    pages.forEach((page, idx) => {
+                        const { width, height } = page.getSize();
+                        page.drawText(wmText, {
+                            x: width / 4,
+                            y: height / 2,
+                            size: 42,
+                            font,
+                            color: rgb(0.75, 0.2, 0.2),
+                            opacity: 0.25,
+                            rotate: degrees(35)
+                        });
+                        page.drawText(`Page ${idx + 1} of ${pages.length}`, {
+                            x: width / 2 - 25,
+                            y: 18,
+                            size: 10,
+                            font,
+                            color: rgb(0.3, 0.3, 0.3)
+                        });
+                    });
+                    const outBytes = await srcPdf.save();
+                    addDownloadResult('watermarked-document.pdf', new Blob([outBytes], { type: 'application/pdf' }));
+                }
+            }
+
+            renderDownloadResults();
+            showStatus('PDF operation completed successfully!', 'success');
+        }
+
+        async function handlePdfOcr() {
+            if (!selectedFiles.length) return showStatus('Please upload an image or PDF file for OCR.', 'error');
+            const file = selectedFiles[0];
+            let imageSource = file;
+
+            updateProgress(15, 'Preparing document for OCR...');
+            if (file.type === 'application/pdf' || file.name.toLowerCase().endsWith('.pdf')) {
+                const ab = await file.arrayBuffer();
+                const pdf = await pdfjsLib.getDocument({ data: ab }).promise;
+                const page = await pdf.getPage(1);
+                const viewport = page.getViewport({ scale: 2.0 });
+                const canvas = document.createElement('canvas');
+                canvas.width = viewport.width;
+                canvas.height = viewport.height;
+                await page.render({ canvasContext: canvas.getContext('2d'), viewport }).promise;
+                imageSource = canvas;
+            }
+
+            updateProgress(40, 'Running Tesseract OCR recognition...');
+            const result = await Tesseract.recognize(imageSource, 'eng', {
+                logger: m => {
+                    if (m.status === 'recognizing text') {
+                        updateProgress(40 + m.progress * 55, `Recognizing text (${Math.round(m.progress * 100)}%)...`);
+                    }
+                }
+            });
+
+            showTextResult(result.data.text || 'No readable text detected.', 'txt');
+            showStatus('OCR text extraction completed!', 'success');
+        }
+
+        // ==================== 3. DATA & SPREADSHEET ENGINES ====================
+        async function handleSpreadsheetConversion() {
+            if (!selectedFiles.length) return showStatus('Please upload a spreadsheet or JSON/CSV file.', 'error');
+            const file = selectedFiles[0];
+            const targetFmt = document.getElementById('optSheetFmt')?.value || document.getElementById('optDataDevFmt')?.value;
+            const baseName = file.name.replace(/\.[^/.]+$/, '');
+
+            let workbook;
+            if (file.name.toLowerCase().endsWith('.json')) {
+                const jsonText = await file.text();
+                const parsed = JSON.parse(jsonText);
+                const arr = Array.isArray(parsed) ? parsed : [parsed];
+                const ws = XLSX.utils.json_to_sheet(arr);
+                workbook = XLSX.utils.book_new();
+                XLSX.utils.book_append_sheet(workbook, ws, 'Sheet1');
+            } else {
+                const data = await file.arrayBuffer();
+                workbook = XLSX.read(data, { type: 'array' });
+            }
+
+            const firstSheet = workbook.Sheets[workbook.SheetNames[0]];
+
+            if (targetFmt === 'xlsx') {
+                const wbOut = XLSX.write(workbook, { bookType: 'xlsx', type: 'array' });
+                addDownloadResult(`${baseName}.xlsx`, new Blob([wbOut], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' }));
+                renderDownloadResults();
+            } else if (targetFmt === 'csv') {
+                const csv = XLSX.utils.sheet_to_csv(firstSheet);
+                addDownloadResult(`${baseName}.csv`, new Blob([csv], { type: 'text/csv;charset=utf-8' }));
+                renderDownloadResults();
+                showTextResult(csv, 'csv');
+            } else if (targetFmt === 'tsv') {
+                const tsv = XLSX.utils.sheet_to_csv(firstSheet, { FS: '\t' });
+                addDownloadResult(`${baseName}.tsv`, new Blob([tsv], { type: 'text/tab-separated-values;charset=utf-8' }));
+                renderDownloadResults();
+                showTextResult(tsv, 'tsv');
+            } else if (targetFmt === 'json') {
+                const jsonArr = XLSX.utils.sheet_to_json(firstSheet);
+                const jsonStr = JSON.stringify(jsonArr, null, 2);
+                addDownloadResult(`${baseName}.json`, new Blob([jsonStr], { type: 'application/json' }));
+                renderDownloadResults();
+                showTextResult(jsonStr, 'json');
+            }
+
+            showStatus(`Converted ${file.name} to ${targetFmt.toUpperCase()}!`, 'success');
+        }
+
+        async function handleMarkupConversion() {
+            let inputStr = document.getElementById('sourceTextArea').value.trim();
+            if (!inputStr && selectedFiles.length) {
+                inputStr = await selectedFiles[0].text();
+            }
+            if (!inputStr) return showStatus('Please upload a JSON/YAML/XML file or paste content in the text box.', 'error');
+
+            const target = document.getElementById('optMarkupFmt').value;
+            let objData;
+
+            // Parse input automatically (JSON, YAML, or XML)
+            if (inputStr.startsWith('<')) {
+                const parser = new DOMParser();
+                const xmlDoc = parser.parseFromString(inputStr, 'text/xml');
+                objData = xmlToJson(xmlDoc.documentElement);
+            } else {
+                objData = jsyaml.load(inputStr); // js-yaml parses both JSON and YAML
+            }
+
+            let output = '';
+            if (target === 'json') {
+                output = JSON.stringify(objData, null, 2);
+            } else if (target === 'yaml') {
+                output = jsyaml.dump(objData);
+            } else if (target === 'xml') {
+                output = `<?xml version="1.0" encoding="UTF-8"?>\n<root>\n${jsonToXml(objData, '  ')}</root>`;
+            }
+
+            showTextResult(output, target);
+            showStatus(`Converted markup to ${target.toUpperCase()}!`, 'success');
+        }
+
+        function xmlToJson(xml) {
+            let obj = {};
+            if (xml.nodeType === 1 && xml.attributes.length > 0) {
+                obj['@attributes'] = {};
+                for (let j = 0; j < xml.attributes.length; j++) {
+                    const attr = xml.attributes.item(j);
+                    obj['@attributes'][attr.nodeName] = attr.nodeValue;
+                }
+            } else if (xml.nodeType === 3) {
+                return xml.nodeValue.trim();
+            }
+            if (xml.hasChildNodes()) {
+                for (let i = 0; i < xml.childNodes.length; i++) {
+                    const item = xml.childNodes.item(i);
+                    const nodeName = item.nodeName;
+                    if (nodeName === '#text') {
+                        const val = item.nodeValue.trim();
+                        if (val) return val;
+                        continue;
+                    }
+                    if (typeof obj[nodeName] === 'undefined') {
+                        obj[nodeName] = xmlToJson(item);
+                    } else {
+                        if (!Array.isArray(obj[nodeName])) {
+                            obj[nodeName] = [obj[nodeName]];
+                        }
+                        obj[nodeName].push(xmlToJson(item));
+                    }
+                }
+            }
+            return obj;
+        }
+
+        function jsonToXml(obj, indent = '') {
+            let xml = '';
+            for (const prop in obj) {
+                if (!Object.prototype.hasOwnProperty.call(obj, prop)) continue;
+                const val = obj[prop];
+                if (Array.isArray(val)) {
+                    val.forEach(item => {
+                        xml += `${indent}<${prop}>\n${jsonToXml(item, indent + '  ')}${indent}</${prop}>\n`;
+                    });
+                } else if (typeof val === 'object' && val !== null) {
+                    xml += `${indent}<${prop}>\n${jsonToXml(val, indent + '  ')}${indent}</${prop}>\n`;
+                } else {
+                    xml += `${indent}<${prop}>${val}</${prop}>\n`;
+                }
+            }
+            return xml;
+        }
+
+        async function handleHtmlTableConversion() {
+            if (!selectedFiles.length) return showStatus('Please upload a CSV, JSON, or Excel file.', 'error');
+            const file = selectedFiles[0];
+            let rows = [];
+
+            if (file.name.toLowerCase().endsWith('.json')) {
+                const parsed = JSON.parse(await file.text());
+                rows = Array.isArray(parsed) ? parsed : [parsed];
+            } else {
+                const wb = XLSX.read(await file.arrayBuffer(), { type: 'array' });
+                rows = XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]]);
+            }
+
+            if (!rows.length) return showStatus('No tabular rows found in file.', 'error');
+            const styled = document.getElementById('optHtmlTailwind').checked;
+            const headers = Object.keys(rows[0]);
+
+            const tClass = styled ? ' class="min-w-full border-collapse border border-slate-300 text-sm text-left"' : '';
+            const thClass = styled ? ' class="border border-slate-300 bg-slate-100 px-4 py-2 font-bold"' : '';
+            const tdClass = styled ? ' class="border border-slate-300 px-4 py-2"' : '';
+
+            let html = `<table${tClass}>\n  <thead>\n    <tr>\n`;
+            headers.forEach(h => html += `      <th${thClass}>${h}</th>\n`);
+            html += `    </tr>\n  </thead>\n  <tbody>\n`;
+            rows.forEach(row => {
+                html += `    <tr>\n`;
+                headers.forEach(h => html += `      <td${tdClass}>${row[h] ?? ''}</td>\n`);
+                html += `    </tr>\n`;
+            });
+            html += `  </tbody>\n</table>`;
+
+            showTextResult(html, 'html');
+            showStatus('Generated semantic HTML table!', 'success');
+        }
+
+        // ==================== 4. AUDIO & VIDEO ENGINES ====================
+        async function handleAudioProcessing() {
+            if (!selectedFiles.length) return showStatus('Please upload an audio or video file.', 'error');
+            const file = selectedFiles[0];
+            const baseName = file.name.replace(/\.[^/.]+$/, '');
+
+            const isTrim = currentToolId === 'media-edit';
+            const outFmt = isTrim ? 'mp3' : (document.getElementById('optAudioFmt')?.value || 'mp3');
+            const bitrate = isTrim ? parseInt(document.getElementById('optMediaBitrate').value, 10) : 128;
+
+            updateProgress(25, 'Decoding audio stream via Web Audio API...');
+            const arrayBuffer = await file.arrayBuffer();
+            const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            const audioBuffer = await audioCtx.decodeAudioData(arrayBuffer);
+
+            let startSample = 0;
+            let endSample = audioBuffer.length;
+
+            if (isTrim) {
+                const startSec = parseFloat(document.getElementById('optTrimStart').value) || 0;
+                const endSec = parseFloat(document.getElementById('optTrimEnd').value) || audioBuffer.duration;
+                startSample = Math.min(audioBuffer.length, Math.max(0, Math.floor(startSec * audioBuffer.sampleRate)));
+                endSample = Math.min(audioBuffer.length, Math.max(startSample + 1, Math.floor(endSec * audioBuffer.sampleRate)));
+            }
+
+            const length = endSample - startSample;
+            const sampleRate = audioBuffer.sampleRate;
+            const channelData = audioBuffer.getChannelData(0).slice(startSample, endSample);
+
+            if (outFmt === 'wav') {
+                updateProgress(70, 'Encoding WAV PCM...');
+                const wavBlob = encodeWav(channelData, sampleRate);
+                addDownloadResult(`${baseName}.wav`, wavBlob);
+            } else {
+                updateProgress(70, 'Encoding MP3 via LAME...');
+                const mp3encoder = new lamejs.Mp3Encoder(1, sampleRate, bitrate);
+                const samples = new Int16Array(length);
+                for (let i = 0; i < length; i++) {
+                    const s = Math.max(-1, Math.min(1, channelData[i]));
+                    samples[i] = s < 0 ? s * 0x8000 : s * 0x7FFF;
+                }
+                const mp3Data = [];
+                const blockSize = 1152;
+                for (let i = 0; i < samples.length; i += blockSize) {
+                    const chunk = samples.subarray(i, i + blockSize);
+                    const mp3buf = mp3encoder.encodeBuffer(chunk);
+                    if (mp3buf.length > 0) mp3Data.push(mp3buf);
+                }
+                const endBuf = mp3encoder.flush();
+                if (endBuf.length > 0) mp3Data.push(endBuf);
+
+                const mp3Blob = new Blob(mp3Data, { type: 'audio/mp3' });
+                addDownloadResult(`${baseName}${isTrim ? '-trimmed' : ''}.mp3`, mp3Blob);
+            }
+
+            renderDownloadResults();
+            showStatus('Audio conversion completed!', 'success');
+        }
+
+        function encodeWav(samples, sampleRate) {
+            const buffer = new ArrayBuffer(44 + samples.length * 2);
+            const view = new DataView(buffer);
+            const writeString = (offset, str) => {
+                for (let i = 0; i < str.length; i++) view.setUint8(offset + i, str.charCodeAt(i));
+            };
+            writeString(0, 'RIFF');
+            view.setUint32(4, 36 + samples.length * 2, true);
+            writeString(8, 'WAVE');
+            writeString(12, 'fmt ');
+            view.setUint32(16, 16, true);
+            view.setUint16(20, 1, true);
+            view.setUint16(22, 1, true);
+            view.setUint32(24, sampleRate, true);
+            view.setUint32(28, sampleRate * 2, true);
+            view.setUint16(32, 2, true);
+            view.setUint16(34, 16, true);
+            writeString(36, 'data');
+            view.setUint32(40, samples.length * 2, true);
+
+            let offset = 44;
+            for (let i = 0; i < samples.length; i++, offset += 2) {
+                const s = Math.max(-1, Math.min(1, samples[i]));
+                view.setInt16(offset, s < 0 ? s * 0x8000 : s * 0x7FFF, true);
+            }
+            return new Blob([buffer], { type: 'audio/wav' });
+        }
+
+        async function handleVideoConversion() {
+            if (!selectedFiles.length) return showStatus('Please upload a video file.', 'error');
+            const file = selectedFiles[0];
+            const targetExt = document.getElementById('optVideoFmt').value;
+            const baseName = file.name.replace(/\.[^/.]+$/, '');
+
+            updateProgress(30, 'Transcoding video stream in browser...');
+            const video = document.createElement('video');
+            video.src = URL.createObjectURL(file);
+            video.muted = true;
+            await new Promise(res => video.onloadedmetadata = res);
+
+            const stream = video.captureStream ? video.captureStream() : video.mozCaptureStream();
+            const mimeType = MediaRecorder.isTypeSupported('video/webm;codecs=vp9') ? 'video/webm;codecs=vp9' : 'video/webm';
+            const recorder = new MediaRecorder(stream, { mimeType });
+            const chunks = [];
+
+            recorder.ondataavailable = e => { if (e.data.size > 0) chunks.push(e.data); };
+            recorder.start();
+            video.play();
+
+            await new Promise(res => {
+                video.onended = res;
+                setTimeout(res, Math.min((video.duration || 5) * 1000 + 500, 15000));
+            });
+
+            recorder.stop();
+            await new Promise(res => recorder.onstop = res);
+
+            const outBlob = new Blob(chunks, { type: targetExt === 'mp4' ? 'video/mp4' : 'video/webm' });
+            addDownloadResult(`${baseName}.${targetExt}`, outBlob);
+            renderDownloadResults();
+            showStatus(`Video converted to ${targetExt.toUpperCase()}!`, 'success');
+        }
+
+        async function handleVideoToGif() {
+            if (!selectedFiles.length) return showStatus('Please upload a video file to create a GIF.', 'error');
+            const file = selectedFiles[0];
+            const width = parseInt(document.getElementById('optGifWidth').value, 10) || 360;
+            const maxDur = parseInt(document.getElementById('optGifDur').value, 10) || 4;
+            const baseName = file.name.replace(/\.[^/.]+$/, '');
+
+            const video = document.createElement('video');
+            video.src = URL.createObjectURL(file);
+            video.muted = true;
+            await new Promise(res => video.onloadedmetadata = res);
+
+            const height = Math.round((video.videoHeight / video.videoWidth) * width);
+            const canvas = document.createElement('canvas');
+            canvas.width = width;
+            canvas.height = height;
+            const ctx = canvas.getContext('2d');
+
+            // Fetch gif.worker.js as local blob to avoid cross-origin worker issues
+            const workerResp = await fetch('https://cdnjs.cloudflare.com/ajax/libs/gif.js/0.2.0/gif.worker.js');
+            const workerBlob = new Blob([await workerResp.text()], { type: 'application/javascript' });
+            const workerUrl = URL.createObjectURL(workerBlob);
+
+            const gif = new GIF({ workers: 2, quality: 10, width, height, workerScript: workerUrl });
+            const duration = Math.min(video.duration || 3, maxDur);
+            const fps = 8;
+            const totalFrames = Math.floor(duration * fps);
+
+            for (let i = 0; i < totalFrames; i++) {
+                updateProgress((i / totalFrames) * 80, `Capturing frame ${i + 1} of ${totalFrames}...`);
+                video.currentTime = i / fps;
+                await new Promise(res => video.onseeked = res);
+                ctx.drawImage(video, 0, 0, width, height);
+                gif.addFrame(ctx, { copy: true, delay: 1000 / fps });
+            }
+
+            updateProgress(90, 'Rendering Animated GIF...');
+            const gifBlob = await new Promise(res => {
+                gif.on('finished', blob => res(blob));
+                gif.render();
+            });
+
+            addDownloadResult(`${baseName}.gif`, gifBlob);
+            renderDownloadResults();
+            showStatus('Animated GIF created successfully!', 'success');
+        }
+
+        // ==================== 5. ARCHIVE & COMPRESSION ENGINES ====================
+        async function handleCreateZip() {
+            if (!selectedFiles.length) return showStatus('Please select one or more files to archive.', 'error');
+            const zipName = document.getElementById('optZipName').value.trim() || 'archive.zip';
+            const level = parseInt(document.getElementById('optZipLevel').value, 10) || 6;
+
+            const zip = new JSZip();
+
+            if (currentToolId === 'arch-convert' && selectedFiles[0].name.toLowerCase().endsWith('.zip')) {
+                const srcZip = await JSZip.loadAsync(await selectedFiles[0].arrayBuffer());
+                for (const [relPath, entry] of Object.entries(srcZip.files)) {
+                    if (!entry.dir) {
+                        zip.file(relPath, await entry.async('uint8array'));
+                    }
+                }
+            } else {
+                selectedFiles.forEach(file => {
+                    zip.file(file.name, file);
+                });
+            }
+
+            updateProgress(50, 'Compressing archive...');
+            const zipBlob = await zip.generateAsync({
+                type: 'blob',
+                compression: 'DEFLATE',
+                compressionOptions: { level }
+            });
+
+            const finalName = zipName.endsWith('.zip') ? zipName : `${zipName}.zip`;
+            addDownloadResult(finalName, zipBlob);
+            renderDownloadResults();
+            showStatus('ZIP archive created successfully!', 'success');
+        }
+
+        async function handleExtractZip() {
+            if (!selectedFiles.length) return showStatus('Please upload a .ZIP archive file.', 'error');
+            const zip = await JSZip.loadAsync(await selectedFiles[0].arrayBuffer());
+            const entries = Object.values(zip.files).filter(f => !f.dir);
+
+            if (!entries.length) return showStatus('The uploaded ZIP archive is empty.', 'error');
+
+            for (let i = 0; i < entries.length; i++) {
+                updateProgress(((i + 1) / entries.length) * 100, `Extracting ${entries[i].name}...`);
+                const blob = await entries[i].async('blob');
+                const cleanName = entries[i].name.split('/').pop();
+                addDownloadResult(cleanName, blob);
+            }
+
+            renderDownloadResults();
+            showStatus(`Extracted ${entries.length} file(s) from archive!`, 'success');
+        }
+
+        // ==================== 6. TEXT, CODE & DEVELOPER ENGINES ====================
+        async function handleBase64() {
+            const op = document.getElementById('optBase64Op').value;
+            const textVal = document.getElementById('sourceTextArea').value.trim();
+
+            if (op === 'encode-file') {
+                if (!selectedFiles.length) return showStatus('Please upload a file or image to encode to Base64.', 'error');
+                const dataUrl = await new Promise((res, rej) => {
+                    const reader = new FileReader();
+                    reader.onload = () => res(reader.result);
+                    reader.onerror = rej;
+                    reader.readAsDataURL(selectedFiles[0]);
+                });
+                showTextResult(dataUrl, 'txt');
+                showStatus('Encoded file to Base64 Data URI!', 'success');
+            } else if (op === 'encode-text') {
+                if (!textVal) return showStatus('Please enter text to Base64 encode.', 'error');
+                const encoded = btoa(unescape(encodeURIComponent(textVal)));
+                showTextResult(encoded, 'txt');
+                showStatus('Text encoded to Base64!', 'success');
+            } else if (op === 'decode-text') {
+                if (!textVal) return showStatus('Please paste a Base64 string to decode.', 'error');
+                if (textVal.startsWith('data:')) {
+                    const resp = await fetch(textVal);
+                    const blob = await resp.blob();
+                    const ext = blob.type.split('/')[1] || 'bin';
+                    addDownloadResult(`decoded-file.${ext}`, blob);
+                    renderDownloadResults();
+                    showStatus('Decoded Base64 Data URI to downloadable file!', 'success');
+                } else {
+                    const decoded = decodeURIComponent(escape(atob(textVal)));
+                    showTextResult(decoded, 'txt');
+                    showStatus('Decoded Base64 string to plain text!', 'success');
+                }
+            }
+        }
+
+        async function handleMarkdown() {
+            const textVal = document.getElementById('sourceTextArea').value.trim();
+            if (!textVal) return showStatus('Please enter Markdown or HTML content.', 'error');
+            const dir = document.getElementById('optMdDir').value;
+
+            if (dir === 'md2html') {
+                const html = marked.parse(textVal);
+                showTextResult(html, 'html');
+                showStatus('Converted Markdown to HTML!', 'success');
+            } else {
+                const tmp = document.createElement('div');
+                tmp.innerHTML = textVal;
+                let md = tmp.innerHTML
+                    .replace(/<h1[^>]*>(.*?)<\/h1>/gi, '# $1\n\n')
+                    .replace(/<h2[^>]*>(.*?)<\/h2>/gi, '## $1\n\n')
+                    .replace(/<h3[^>]*>(.*?)<\/h3>/gi, '### $1\n\n')
+                    .replace(/<strong[^>]*>(.*?)<\/strong>/gi, '**$1**')
+                    .replace(/<b[^>]*>(.*?)<\/b>/gi, '**$1**')
+                    .replace(/<em[^>]*>(.*?)<\/em>/gi, '*$1*')
+                    .replace(/<li[^>]*>(.*?)<\/li>/gi, '- $1\n')
+                    .replace(/<[^>]+>/g, '');
+                showTextResult(md.trim(), 'md');
+                showStatus('Converted HTML to Markdown!', 'success');
+            }
+        }
+
+        async function handleDevUtils() {
+            const textVal = document.getElementById('sourceTextArea').value.trim();
+            if (!textVal) return showStatus('Please paste input text in the editor above.', 'error');
+            const action = document.getElementById('optDevUtil').value;
+
+            if (action === 'json-format') {
+                const formatted = JSON.stringify(JSON.parse(textVal), null, 2);
+                showTextResult(formatted, 'json');
+            } else if (action === 'json-minify') {
+                const minified = JSON.stringify(JSON.parse(textVal));
+                showTextResult(minified, 'json');
+            } else if (action === 'url-encode') {
+                showTextResult(encodeURIComponent(textVal), 'txt');
+            } else if (action === 'url-decode') {
+                showTextResult(decodeURIComponent(textVal), 'txt');
+            } else if (action === 'jwt-decode') {
+                const parts = textVal.split('.');
+                if (parts.length < 2) throw new Error('Invalid JWT format. Expected header.payload.signature');
+                const decodeB64Url = str => JSON.parse(atob(str.replace(/-/g, '+').replace(/_/g, '/')));
+                const decodedObj = {
+                    header: decodeB64Url(parts[0]),
+                    payload: decodeB64Url(parts[1])
+                };
+                showTextResult(JSON.stringify(decodedObj, null, 2), 'json');
+            }
+            showStatus('Developer utility executed successfully!', 'success');
+        }
+
+        async function handleQrGenerator() {
+            const textVal = document.getElementById('sourceTextArea').value.trim();
+            if (!textVal) return showStatus('Please enter text, a URL, or Wi-Fi string for the QR code.', 'error');
+            const size = parseInt(document.getElementById('optQrSize').value, 10) || 256;
+            const colorDark = document.getElementById('optQrColor').value || '#0f172a';
+
+            const container = document.getElementById('qrCanvasContainer');
+            container.innerHTML = '';
+
+            new QRCode(container, {
+                text: textVal,
+                width: size,
+                height: size,
+                colorDark: colorDark,
+                colorLight: '#ffffff',
+                correctLevel: QRCode.CorrectLevel.H
+            });
+
+            document.getElementById('outputSection').classList.remove('hidden');
+            document.getElementById('outputQrWrapper').classList.remove('hidden');
+            showStatus('QR Code generated!', 'success');
+        }
+
+        function downloadQr(type) {
+            const canvas = document.querySelector('#qrCanvasContainer canvas');
+            if (!canvas) return;
+
+            if (type === 'png') {
+                const url = canvas.toDataURL('image/png');
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = 'omniconvert-qrcode.png';
+                a.click();
+            } else {
+                const dataUrl = canvas.toDataURL('image/png');
+                const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${canvas.width}" height="${canvas.height}"><image href="${dataUrl}" width="${canvas.width}" height="${canvas.height}"/></svg>`;
+                const blob = new Blob([svg], { type: 'image/svg+xml' });
+                const a = document.createElement('a');
+                a.href = URL.createObjectURL(blob);
+                a.download = 'omniconvert-qrcode.svg';
+                a.click();
+            }
+        }
+    </script>
+</body>
+</html>
